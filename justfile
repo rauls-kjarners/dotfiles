@@ -106,6 +106,10 @@ link: omp-skills
     ln -sfn {{justfile_directory()}}/herdr/config.toml ~/.config/herdr/config.toml
     ln -sfn {{justfile_directory()}}/phpactor ~/.config/phpactor
     ln -sfn {{justfile_directory()}}/glamour ~/.config/glamour
+    K9S_DIR="$HOME/Library/Application Support/k9s"; [ "$(uname)" = Linux ] && K9S_DIR="$HOME/.config/k9s"; \
+        mkdir -p "$K9S_DIR/skins" && \
+        ln -sfn {{justfile_directory()}}/k9s/config.yaml "$K9S_DIR/config.yaml" && \
+        ln -sfn {{justfile_directory()}}/k9s/skins/gruvbox-material-dark.yaml "$K9S_DIR/skins/gruvbox-material-dark.yaml"
     mkdir -p ~/.omp/agent ~/.claude ~/.gemini/config
     ln -sfn {{justfile_directory()}}/omp/RULES.md ~/.omp/agent/RULES.md
     mkdir -p ~/.omp/agent/extensions
