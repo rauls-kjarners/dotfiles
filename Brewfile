@@ -110,6 +110,7 @@ if OS.mac?
   cask "copilot-cli"
   cask "ghostty"
   cask "github"
+  cask "google-chrome"
   cask "homerow"
   cask "ngrok"
   cask "obsidian"

@@ -14,16 +14,13 @@ gh-extensions:
 brew-install:
     brew bundle
 
-# Install OMP plugins (node-based LSPs)
-omp-plugins: mise-install
-    mise exec -- omp plugin install omp.nvim
+# Install agent skills for Antigravity (Claude gets caveman via its plugin)
+agent-skills: mise-install
+    mise exec -- skills add juliusbrussee/caveman@caveman -a antigravity -g -y
 
-# Install and configure OMP skills
-omp-skills: mise-install
-    rm -rf ~/.omp/skills ~/.omp/agent/skills
-    mkdir -p ~/.omp/skills ~/.omp/agent/skills
-    mise exec -- skills add mattpocock/skills@grill-me -a pi -g -y
-    mise exec -- skills add juliusbrussee/caveman@caveman -a pi -g -y
+# Register user-scope Claude MCP servers (stored in ~/.claude.json, not settings.json)
+claude-mcp: mise-install
+    claude mcp get playwright >/dev/null 2>&1 || claude mcp add playwright -s user -- npx @playwright/mcp@latest --headless
 
 # Install tools with mise
 mise-install:
@@ -34,7 +31,7 @@ fish-plugins:
     fish -c 'fisher update'
 
 # Link dotfiles to home directory
-link: omp-skills
+link: agent-skills
     mkdir -p ~/.config/topgrade
     ln -sf {{justfile_directory()}}/topgrade/topgrade.toml ~/.config/topgrade/topgrade.toml
 
@@ -110,14 +107,13 @@ link: omp-skills
         mkdir -p "$K9S_DIR/skins" && \
         ln -sfn {{justfile_directory()}}/k9s/config.yaml "$K9S_DIR/config.yaml" && \
         ln -sfn {{justfile_directory()}}/k9s/skins/gruvbox-material-dark.yaml "$K9S_DIR/skins/gruvbox-material-dark.yaml"
-    mkdir -p ~/.omp/agent ~/.claude ~/.gemini/config
-    ln -sfn {{justfile_directory()}}/omp/RULES.md ~/.omp/agent/RULES.md
-    mkdir -p ~/.omp/agent/extensions
-    ln -sfn {{justfile_directory()}}/omp/hooks/pre/git-rule.ts ~/.omp/agent/extensions/git-rule.ts
+    # ~/.claude/hooks stays a real dir: herdr installs its own hook there
+    mkdir -p ~/.claude/hooks ~/.gemini/config
     ln -sfn {{justfile_directory()}}/claude/CLAUDE.md ~/.claude/CLAUDE.md
     ln -sfn {{justfile_directory()}}/claude/settings.json ~/.claude/settings.json
-    ln -sfn {{justfile_directory()}}/claude/hooks ~/.claude/hooks
-    chmod +x {{justfile_directory()}}/claude/hooks/pre/git-rule.sh
+    ln -sfn {{justfile_directory()}}/claude/statusline.sh ~/.claude/statusline.sh
+    ln -sfn {{justfile_directory()}}/claude/hooks/git-rule.sh ~/.claude/hooks/git-rule.sh
+    chmod +x {{justfile_directory()}}/claude/hooks/git-rule.sh
     ln -sfn {{justfile_directory()}}/antigravity/AGENTS.md ~/.gemini/config/AGENTS.md
 
     # Flatpak Tridactyl Native Messaging (Zen & Firefox)
@@ -207,7 +203,7 @@ os-setup:
     fi
 
 # Run all setup tasks
-setup: brew-install gh-extensions mise-install install-agy setup-nvim link fish-plugins omp-plugins os-setup
+setup: brew-install gh-extensions mise-install install-agy setup-nvim link claude-mcp fish-plugins os-setup
 
 # Bootstrap and symlink Neovim from external repo
 setup-nvim:

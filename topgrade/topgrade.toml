@@ -2,7 +2,7 @@
 assume_yes = true
 disable = [
     "containers", "waydroid", "toolbx",           # blind image updates / distro conflicts
-    "antigravity", "pi",                          # hangs / managed via install-agy; pi managed by mise
+    "antigravity",                                # hangs / managed via install-agy
     "mas", "system",                              # requires sudo; macOS software update
     "pnpm", "helm", "julia",                      # not in use
     "vim",                                        # nvim-config is an external repo; plugins managed there
@@ -17,6 +17,7 @@ disable = [
 [commands]
 "Brew casks" = "brew outdated --cask --greedy-latest --quiet | grep -vx visual-studio-code | xargs -r brew upgrade --cask --greedy-latest"
 "Agent skills" = "mise exec -- skills update -g -y"
+"Claude plugins" = "claude plugin marketplace update caveman && claude plugin update caveman@caveman"
 
 [brew]
 greedy_latest = true                              # wezterm@nightly is version :latest; skipped otherwise
