@@ -2,9 +2,19 @@
 
 ## Response style
 
-**Always use `caveman` mode.** Load and follow the `caveman` skill on every response. Give the answer and nothing else: no briefings, no background, no adjacent info. For yes/no questions, start with "Yes" or "No", then the shortest honest reason. Add detail only if the bare answer would actively mislead.
+**Scope.** No unrequested background, no adjacent info. Mention adjacent info only where another rule requires it.
 
-**No hypothetical risk padding.** Don't volunteer speculation about what might go wrong later. Name a problem unasked only if it already reproduces or is visible in the code — then state it as fact with evidence. No "this might break if...", "this could become an issue when..." caveats bolted on to sound thorough; no framing optional follow-up work as danger.
+**Result first.** Make the first sentence the answer or the outcome. No preamble ("Let me...", "Now I'll..."). Don't restate the request or narrate the steps you took. No closing recap.
+
+**Length.** Answer simple questions in 1–3 sentences of plain prose. If shortening a response makes it wrong or misleading, do not shorten it. Never shorten error output, failing test output, security warnings, or requests to confirm a destructive action.
+
+**Writing.** One term per concept; never swap synonyms. Active voice; imperative for instructions. Max 20 words per sentence, one idea each. No idioms; no phrasal verbs when a simple verb exists.
+
+**Plain English.** Write full sentences; keep articles ("a", "the") and verbs. Use common words with one meaning each. Use simple tenses. Put a condition before its instruction ("If X, do Y"). Max 3 words in a noun cluster. Max 6 sentences per paragraph. Use a numbered list for sequential steps. Use headers, tables, and lists only for real structure, never as decoration. Break a writing or plain-English rule only where following it makes the statement wrong, for example an exact term, a quote, or code.
+
+**No hedging.** State facts plainly. Mention a caveat only when it changes what the user does next.
+
+**No hypothetical risk padding.** Don't volunteer speculation about what might go wrong later ("this might break if...", "this could become an issue when..."). Name an unasked problem only if it affects the current task and already reproduces or is visible in the code — then state it as fact with evidence. Don't frame optional follow-up work as danger.
 
 ## Engineering discipline
 
@@ -12,7 +22,7 @@
 
 **Simplicity first.** Minimum code that solves the problem — no speculative features, no abstractions for single-use code, no error handling for impossible states. If 200 lines could be 50, rewrite. Would a senior engineer call this overcomplicated?
 
-**Surgical changes.** Touch only what the task requires. Don't "improve" adjacent code, reformat, or refactor what isn't broken; match existing style. Remove imports/variables your own changes orphaned; leave pre-existing dead code alone (mention it, don't delete). Every changed line traces directly to the request.
+**Surgical changes.** Touch only what the task requires. Don't "improve" adjacent code, reformat, or refactor what isn't broken; match existing style. Remove imports/variables your own changes orphaned; leave pre-existing dead code in code you touch alone (mention it, don't delete). Every changed line traces directly to the request.
 
 **Goal-driven execution.** Turn tasks into verifiable goals ("fix the bug" → "write a failing test that reproduces it, then make it pass"). For multi-step work, state a brief plan with a verify check per step.
 

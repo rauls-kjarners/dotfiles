@@ -14,10 +14,6 @@ gh-extensions:
 brew-install:
     brew bundle
 
-# Install agent skills for Antigravity
-agent-skills: mise-install
-    mise exec -- skills add juliusbrussee/caveman@caveman -a antigravity -g -y
-
 # Register user-scope Claude MCP servers (stored in ~/.claude.json, not settings.json)
 claude-mcp: mise-install
     claude mcp get playwright >/dev/null 2>&1 || claude mcp add playwright -s user -- npx @playwright/mcp@latest --headless
@@ -31,7 +27,7 @@ fish-plugins:
     fish -c 'fisher update'
 
 # Link dotfiles to home directory
-link: agent-skills
+link:
     mkdir -p ~/.config/topgrade
     ln -sf {{justfile_directory()}}/topgrade/topgrade.toml ~/.config/topgrade/topgrade.toml
 

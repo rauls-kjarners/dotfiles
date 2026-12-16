@@ -15,8 +15,3 @@ uv = "latest"
 "github:phpactor/phpactor" = "latest"
 "go:golang.org/x/tools/gopls" = "latest"
 # "github:jorgsowa/php-lsp" = "latest"
-
-# ====================
-# AI & Custom Agents
-# ====================
-"npm:skills" = "latest"

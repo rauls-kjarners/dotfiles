@@ -55,8 +55,8 @@
       }
     }
   },
-  "effortLevel": "medium",
   "outputStyle": "Concise",
+  "effortLevel": "medium",
   "advisorModel": "opus",
   "tui": "fullscreen",
   "theme": "auto",
