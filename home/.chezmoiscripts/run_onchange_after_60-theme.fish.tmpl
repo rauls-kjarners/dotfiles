@@ -1,7 +1,7 @@
 #!/usr/bin/env fish
 # switch_theme writes generated configs from these files; rerun it when any changes.
 # switch_theme.fish: {{ include "private_dot_config/private_fish/functions/switch_theme.fish" | sha256sum }}
-{{- range glob (joinPath .chezmoi.sourceDir "private_dot_local/share/switch_theme/*/*") }}
+{{- range glob (joinPath .chezmoi.sourceDir "private_dot_local/private_share/switch_theme/*/*") }}
 # {{ trimPrefix $.chezmoi.sourceDir . }}: {{ include . | sha256sum }}
 {{- end }}
 set -l theme $_switch_theme_active
