@@ -39,8 +39,8 @@ normal_alt  = { fg = "#45707a", bg = "#ebdbb2" }
 select_main = { fg = "#ebdbb2", bg = "#945e80", bold = true }
 select_alt  = { fg = "#945e80", bg = "#ebdbb2" }
 
-unset_main  = { fg = "#ebdbb2", bg = "#945e80", bold = true }
-unset_alt   = { fg = "#945e80", bg = "#ebdbb2" }
+unset_main = { fg = "#ebdbb2", bg = "#945e80", bold = true }
+unset_alt  = { fg = "#945e80", bg = "#ebdbb2" }
 
 [status]
 overall   = { fg = "#3c3836", bg = "#fbf1c7" }
@@ -61,7 +61,7 @@ perm_sep   = { fg = "#ebdbb2" }
 
 [pick]
 border   = { fg = "#4c7a5d" }
-active   = { fg = "#3c3836",  bg = "#f2e5bc" }
+active   = { fg = "#3c3836", bg = "#f2e5bc" }
 inactive = { fg = "#3c3836" }
 
 # Input
@@ -99,18 +99,18 @@ separator_style = { fg = "#7c6f64" }
 
 # Confirm
 [confirm]
-border  = { fg = "#4c7a5d" }
-title   = { fg = "#4c7a5d" }
-content = {}
-list    = {}
-btn_yes = { bg = "#f2e5bc" }
-btn_no  = {}
-btn_labels = [ "  [Y]es  ", "  (N)o  " ]
+border     = { fg = "#4c7a5d" }
+title      = { fg = "#4c7a5d" }
+content    = {}
+list       = {}
+btn_yes    = { bg = "#f2e5bc" }
+btn_no     = {}
+btn_labels = ["  [Y]es  ", "  (N)o  "]
 
 # Spot
 [spot]
-border  = { fg = "#4c7a5d" }
-title   = { fg = "#4c7a5d" }
+border = { fg = "#4c7a5d" }
+title  = { fg = "#4c7a5d" }
 
 # Notify
 [notify]
@@ -119,8 +119,8 @@ title_warn  = { fg = "#b47109" }
 title_error = { fg = "#c14a4a" }
 
 icon_error = ""
-icon_warn = ""
-icon_info = ""
+icon_warn  = ""
+icon_info  = ""
 
 # Help
 [help]
@@ -133,27 +133,27 @@ footer  = { fg = "#3c3836", bg = "#f9f5d7" }
 [filetype]
 
 rules = [
-	# Images
-	{ mime = "image/*", fg = "#b47109" },
+    # Images
+    { mime = "image/*", fg = "#b47109" },
 
-	# Media
-	{ mime = "{audio,video}/*", fg = "#945e80" },
+    # Media
+    { mime = "{audio,video}/*", fg = "#945e80" },
 
-	# Archives
-	{ mime = "application/*zip", fg = "#c14a4a" },
-	{ mime = "application/x-{tar,bzip*,7z-compressed,xz,rar}", fg = "#c14a4a" },
+    # Archives
+    { mime = "application/*zip", fg = "#c14a4a" },
+    { mime = "application/x-{tar,bzip*,7z-compressed,xz,rar}", fg = "#c14a4a" },
 
-	# Documents
-	{ mime = "application/{pdf,doc,rtf,vnd.*}", fg = "#45707a" },
+    # Documents
+    { mime = "application/{pdf,doc,rtf,vnd.*}", fg = "#45707a" },
 
-	# Empty files
-	# { mime = "inode/x-empty", fg = "#c14a4a" },
+    # Empty files
+    # { mime = "inode/x-empty", fg = "#c14a4a" },
 
-	# Special files
-	{ name = "*", is = "orphan", bg = "#c14a4a" },
-	{ name = "*", is = "exec"  , fg = "#6c782e" },
+    # Special files
+    { name = "*", is = "orphan", bg = "#c14a4a" },
+    { name = "*", is = "exec", fg = "#6c782e" },
 
-	# Fallback
-	{ name = "*/", fg = "#45707a" },
-	{ name = "*", fg = "#3c3836" }
+    # Fallback
+    { name = "*/", fg = "#45707a" },
+    { name = "*", fg = "#3c3836" },
 ]

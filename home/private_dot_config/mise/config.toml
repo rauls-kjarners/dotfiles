@@ -2,16 +2,16 @@
 # ====================
 # Core Languages & Runtimes
 # ====================
-bun = "latest"
-go = "latest"
-node = "lts"
+bun    = "latest"
+go     = "latest"
+node   = "lts"
 python = "latest"
-rust = "latest"
-uv = "latest"
+rust   = "latest"
+uv     = "latest"
 
 # ====================
 # Language Servers & Dev Tools
 # ====================
-"github:phpactor/phpactor" = "latest"
+"github:phpactor/phpactor"    = "latest"
 "go:golang.org/x/tools/gopls" = "latest"
 # "github:jorgsowa/php-lsp" = "latest"
