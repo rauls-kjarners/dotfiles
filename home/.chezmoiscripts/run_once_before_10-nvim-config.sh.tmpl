@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+repo={{ joinPath .chezmoi.workingTree ".." "nvim-config" | quote }}
+[ -d "$repo" ] || git clone https://github.com/rauls-kjarners/nvim-config.git "$repo"
+if [ -d ~/.config/nvim ] && [ ! -L ~/.config/nvim ]; then
+    mv ~/.config/nvim ~/.config/nvim.bak
+fi

@@ -1,0 +1,48 @@
+[misc]
+assume_yes = true
+disable = [
+    # blind image updates / distro conflicts
+    "containers",
+    "waydroid",
+    "toolbx",
+    # hangs / installed by a chezmoi run_once script
+    "antigravity",
+    # requires sudo; macOS software update
+    "mas",
+    "system",
+    # not in use
+    "pnpm",
+    "helm",
+    "julia",
+    "helix",
+    # nvim-config is an external repo; plugins managed there
+    "vim",
+    # per-project, not global
+    "pip3",
+    "composer",
+    # not used (chezmoi-based dotfiles)
+    "rcm",
+    # not used
+    "aqua",
+    "uv",
+    "skills",
+    # node/bun via mise; global package updates unexpected
+    "node",
+    "yarn",
+    "bun_packages",
+    # auto-update natively; CLI steps redundant/noisy
+    "vscode",
+    "microsoft_office",
+    # replaced by custom command below (skips VS Code sudo prompt)
+    "brew_cask",
+]
+
+[commands]
+"Brew casks" = "brew outdated --cask --greedy-latest --quiet | grep -vx visual-studio-code | xargs -r brew upgrade --cask --greedy-latest"
+
+[brew]
+greedy_latest = true # wezterm@nightly is version :latest; skipped otherwise
+
+[linux]
+# Enable rpm-ostree updates (immutable Linux distros)
+rpm_ostree = true

@@ -1,0 +1,9 @@
+{{ if ne .chezmoi.os "darwin" }}
+Library
+{{ else }}
+.config/lazygit
+.config/k9s
+.config/systemd
+.config/ghostty/linux-local
+.local/bin/theme-monitor
+{{ end }}

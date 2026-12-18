@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: sudo apt-get update && sudo apt-get install -y fish
+      - run: uvx pre-commit run --all-files --show-diff-on-failure
+
+  brewfile:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: brew bundle list --all --file=Brewfile
+
+  chezmoi:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: runner.os == 'Linux'
+        run: sudo snap install chezmoi --classic
+      - if: runner.os == 'macOS'
+        run: brew install chezmoi
+      # chezmoi's glob changes into the destination, which must exist.
+      - run: mkdir -p "$RUNNER_TEMP/home"
+      - name: Render every target and script into an empty home
+        run: >-
+          chezmoi apply --dry-run --verbose --no-tty --mode=symlink
+          --source "$GITHUB_WORKSPACE"
+          --destination "$RUNNER_TEMP/home"
+          --config "$RUNNER_TEMP/chezmoi.toml"
+      - name: Shellcheck rendered script templates
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          for os in darwin linux; do
+            for f in home/.chezmoiscripts/*.sh.tmpl; do
+              echo "$os: $f"
+              chezmoi execute-template --no-tty \
+                --source "$GITHUB_WORKSPACE" --config "$RUNNER_TEMP/chezmoi.toml" \
+                --override-data "{\"chezmoi\":{\"os\":\"$os\"}}" --file "$f" |
+                shellcheck --shell=bash -
+            done
+          done

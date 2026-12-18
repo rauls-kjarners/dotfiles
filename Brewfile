@@ -11,6 +11,7 @@ brew "herdr"
 brew "fish"
 brew "fisher"
 brew "just"
+brew "chezmoi"
 brew "mise"
 brew "git"
 brew "git-lfs"
@@ -95,19 +96,20 @@ if OS.mac?
   tap "cormacrelf/tap"
   brew "cormacrelf/tap/dark-notify"
   brew "mas"
-  
+
   # App Store
   mas "Dimify", id: 6758863439
   mas "Keynote", id: 409183694
   mas "Numbers", id: 409203825
   mas "Pages", id: 409201541
   mas "The Unarchiver", id: 425424353
-  
+
   # Casks
   cask "appcleaner"
   cask "betterdisplay"
   cask "cyberduck"
   cask "copilot-cli"
+  cask "font-jetbrains-mono-nerd-font"
   cask "ghostty"
   cask "github"
   cask "google-chrome"
@@ -116,6 +118,7 @@ if OS.mac?
   cask "obsidian"
   cask "orbstack"
   cask "raycast"
+  cask "sentry-cli"
   cask "session-manager-plugin"
   cask "suspicious-package"
   cask "visual-studio-code"
