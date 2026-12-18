@@ -66,7 +66,6 @@ link:
     rm -rf ~/.config/zellij
     mkdir -p ~/.config/zellij
     cp {{justfile_directory()}}/zellij/config-base.kdl ~/.config/zellij/config.kdl
-    ln -sfn {{justfile_directory()}}/zellij/themes ~/.config/zellij/themes
     ln -sfn {{justfile_directory()}}/ideavim/.ideavimrc ~/.ideavimrc
 
     # Yazi keymap

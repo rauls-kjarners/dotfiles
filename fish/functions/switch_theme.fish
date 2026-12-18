@@ -201,11 +201,7 @@ function switch_theme --description "Switch system themes between dark and light
     end
 
     # Btop theme
-    mkdir -p "$HOME/.config/btop/themes"
-    set -l btop_themes "$_dotfiles/btop/themes/"*.theme
-    if set -q btop_themes[1]
-        cp $btop_themes "$HOME/.config/btop/themes/" 2>/dev/null
-    end
+    mkdir -p "$HOME/.config/btop"
     if test -f "$_dotfiles/btop/btop-base.conf"
         set -l _btop_tmp (mktemp)
         if grep -q "^color_theme =" "$_dotfiles/btop/btop-base.conf"
@@ -233,7 +229,6 @@ function switch_theme --description "Switch system themes between dark and light
     # but on Linux cat > truncates and might panic the watcher. We rely on action broadcast below).
     if test -f "$_dotfiles/zellij/config-base.kdl"
         mkdir -p "$HOME/.config/zellij"
-        cp -r "$_dotfiles/zellij/themes" "$HOME/.config/zellij/" 2>/dev/null
         set -l _zj_cfg "$HOME/.config/zellij/config.kdl"
         set -l _zj_tmp (mktemp)
         string replace -r -- '^theme .*' "theme \"$zellij_theme\"" <"$_dotfiles/zellij/config-base.kdl" >"$_zj_tmp"
