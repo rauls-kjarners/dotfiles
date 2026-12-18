@@ -3,6 +3,7 @@ repos:
     rev: v6.0.0
     hooks:
       - id: check-merge-conflict
+      - id: check-symlinks
       - id: check-yaml
       - id: check-toml
       - id: check-json
@@ -38,7 +39,7 @@ repos:
       - id: fish-syntax
         name: fish syntax
         language: system
-        entry: fish --no-execute
+        entry: sh -c 'for f; do fish --no-execute "$f" || exit 1; done' --
         types: [fish]
       - id: fish-indent
         name: fish_indent

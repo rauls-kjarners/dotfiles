@@ -27,6 +27,10 @@ just setup
 - Apply changes: `chezmoi apply`
 - Install the git hooks: `pre-commit install`
 
+### ⬆️ Upgrading from `just link`
+
+Older setups link and include files straight from this repo, so pulling this version changes the live config at once. Run `just setup` right after pulling, before committing anything. A one-time script removes the old `~/.gitconfig` include and the `source` line in `~/.config/fish/config.fish`.
+
 ### 📝 Post-Install / First Run
 
 1. **Neovim**: `just setup` clones the external Neovim config to `../nvim-config` and links it.

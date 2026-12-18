@@ -5,7 +5,8 @@ set -euo pipefail
 # flatpaks hash: {{ include "../linux/flatpaks.txt" | sha256sum }}
 # distrobox hash: {{ include "../linux/distrobox.ini" | sha256sum }}
 systemctl --user daemon-reload
-systemctl --user enable --now theme-monitor.service
+systemctl --user enable theme-monitor.service
+systemctl --user restart theme-monitor.service
 
 if command -v podman >/dev/null; then
     systemctl --user enable --now podman.socket

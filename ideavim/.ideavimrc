@@ -61,7 +61,7 @@ nnoremap <Esc> :nohlsearch<CR>
 " vnoremap L <C-u>
 
 " Open config file
-nnoremap <leader>cc :edit ~/.ideavimrc<CR>
+nnoremap <leader>cc :edit ~/.config/ideavim/ideavimrc<CR>
 
 " --- DIAL ---
 let g:dial_include = "basic,numbers,dates,markdown"

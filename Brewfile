@@ -118,6 +118,7 @@ if OS.mac?
   cask "obsidian"
   cask "orbstack"
   cask "raycast"
+  cask "sentry-cli"
   cask "session-manager-plugin"
   cask "suspicious-package"
   cask "visual-studio-code"
