@@ -77,7 +77,7 @@ Uses a unified `justfile` to provide a seamless setup and update experience:
 | Command           | Description                                                        |
 | ----------------- | ------------------------------------------------------------------ |
 | `just setup`      | Runs `chezmoi init --apply`: installs packages and links configs.  |
-| `just update`     | The daily driver: topgrade (brew, mise, fisher, chezmoi…).         |
+| `just update`     | The daily driver: topgrade (brew, mise, fisher…).                  |
 | `just clean`      | Cleans up Homebrew caches.                                         |
 | `just clean-nvim` | Wipes Neovim data/cache directories (`~/.local/share/nvim`, etc.). |
 

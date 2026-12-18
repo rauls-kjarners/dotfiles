@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# Remove the include lines that `just link` added; chezmoi now links these files.
+repo={{ .chezmoi.workingTree | quote }}
+
+git config --file ~/.gitconfig --fixed-value --unset-all include.path "$repo/git/.gitconfig" || true
+
+fish_config=~/.config/fish/config.fish
+if [ -f "$fish_config" ] && grep -qxF "source $repo/fish/config.fish" "$fish_config"; then
+    tmp=$(mktemp)
+    grep -vxF "source $repo/fish/config.fish" "$fish_config" >"$tmp" || true
+    mv "$tmp" "$fish_config"
+fi
