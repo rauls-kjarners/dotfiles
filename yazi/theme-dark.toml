@@ -157,4 +157,3 @@ rules = [
 	{ name = "*/", fg = "#7daea3" },
 	{ name = "*", fg = "#ebdbb2" }
 ]
-    

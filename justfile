@@ -32,18 +32,18 @@ link:
     ln -sf {{justfile_directory()}}/topgrade/topgrade.toml ~/.config/topgrade/topgrade.toml
 
     mkdir -p ~/.config/fish
-    
+
     # Safely source fish config (keeps OS-generated paths out of dotfiles repo)
     touch ~/.config/fish/config.fish
     grep -q "source {{justfile_directory()}}/fish/config.fish" ~/.config/fish/config.fish || echo "source {{justfile_directory()}}/fish/config.fish" >> ~/.config/fish/config.fish
-    
+
     # Symlink fish_plugins for fisher
     ln -sfn {{justfile_directory()}}/fish/fish_plugins ~/.config/fish/fish_plugins
-    
+
     # Symlink switch_theme function
     mkdir -p ~/.config/fish/functions
     ln -sfn {{justfile_directory()}}/fish/functions/switch_theme.fish ~/.config/fish/functions/switch_theme.fish
-    
+
     # Safely include gitconfig (keeps user name/email out of dotfiles repo)
     touch ~/.gitconfig
     grep -q "path = {{justfile_directory()}}/git/.gitconfig" ~/.gitconfig || printf "[include]\n    path = {{justfile_directory()}}/git/.gitconfig\n" >> ~/.gitconfig
@@ -55,7 +55,7 @@ link:
     fi
     touch ~/.gitignore_global.local
     cat {{justfile_directory()}}/git/gitignore_global ~/.gitignore_global.local > ~/.gitignore_global
-    
+
     # Symlink lazygit config at the OS-correct path
     LG_DIR=$(command -v lazygit >/dev/null 2>&1 && lazygit --print-config-dir || echo "$HOME/.config/lazygit"); mkdir -p "$LG_DIR" && ln -sfn {{justfile_directory()}}/lazygit/config.yml "$LG_DIR/config.yml"
 
@@ -167,13 +167,13 @@ linux-setup: flatpak-install distrobox-setup
     #!/usr/bin/env bash
 
     set -euo pipefail
-    
+
     echo "Setting up auto dark mode service..."
     mkdir -p ~/.config/systemd/user
     ln -sfn {{justfile_directory()}}/linux/theme-monitor.service ~/.config/systemd/user/theme-monitor.service
     systemctl --user daemon-reload
     systemctl --user enable --now theme-monitor.service
-    
+
     echo "Installing JetBrains Mono Nerd Font..."
     FONT_DIR="$HOME/.local/share/fonts/JetBrainsMonoNerd"
     mkdir -p "$FONT_DIR"

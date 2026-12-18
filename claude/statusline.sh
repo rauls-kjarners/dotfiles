@@ -1,4 +1,6 @@
 #!/bin/sh
+# Variables below are assigned by the eval of jq output.
+# shellcheck disable=SC2154
 eval "$(jq -r '@sh "
   model=\(.model.display_name)
   used=\(.context_window.used_percentage // "")

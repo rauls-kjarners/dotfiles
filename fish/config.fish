@@ -49,7 +49,7 @@ if status is-interactive
     # The OS-level daemon (launchd/systemd) live-switches open shells when appearance changes,
     # but new shell instances need to check the OS state on startup to match.
     set -l _desired_theme light
-    
+
     if test (uname) = Darwin
         if defaults read -g AppleInterfaceStyle >/dev/null 2>&1
             set _desired_theme dark
@@ -57,7 +57,7 @@ if status is-interactive
     else if test (uname) = Linux
         # Query Freedesktop portal for color-scheme (1=Dark, 2=Light, 0=Default)
         set -l _os_theme (gdbus call --session --dest=org.freedesktop.portal.Desktop --object-path=/org/freedesktop/portal/desktop --method=org.freedesktop.portal.Settings.Read org.freedesktop.appearance color-scheme 2>/dev/null | awk -F'uint32 ' '{print $2}' | tr -d '>,)')
-        if test "$_os_theme" = "1"
+        if test "$_os_theme" = 1
             set _desired_theme dark
         end
     end
@@ -111,7 +111,7 @@ if status is-interactive
     if type -q zoxide
         zoxide init fish --cmd cd | source
     end
-    
+
     if type -q atuin
         atuin init fish | source
     end
