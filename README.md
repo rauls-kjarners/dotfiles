@@ -21,11 +21,11 @@ To install all tools, link all configurations, and set up the environment native
 just setup
 ```
 
-[chezmoi](https://www.chezmoi.io/) manages the home directory from `home/`, in [symlink mode](https://www.chezmoi.io/reference/configuration-file/variables/#mode): each file in `home/` is linked to its place in `$HOME`, so edits in either place change the repo.
+[chezmoi](https://www.chezmoi.io/) manages the home directory from `home/`, in [symlink mode](https://www.chezmoi.io/reference/configuration-file/variables/#mode): each plain file in `home/` is linked to its place in `$HOME`, so edits in either place change the repo. Templates (`*.tmpl`) are rendered and copied.
 
 | Path                                                 | Purpose                                                          |
 | ---------------------------------------------------- | ---------------------------------------------------------------- |
-| `home/`                                              | Files under their chezmoi target names (`dot_config/…`)          |
+| `home/`                                              | Files under their chezmoi target names (`private_dot_config/…`)  |
 | `home/.chezmoiscripts/`                              | Setup scripts; each reruns when its input changes                |
 | `home/private_dot_local/private_share/switch_theme/` | Base configs and dark/light fragments that `switch_theme` merges |
 | `Brewfile`, `linux/`                                 | Packages, Flatpaks and Distrobox containers                      |
