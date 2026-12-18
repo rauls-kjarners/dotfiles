@@ -42,7 +42,7 @@ jobs:
         run: brew install chezmoi
       - name: Render every target and script into an empty home
         run: >-
-          chezmoi apply --dry-run --verbose --no-tty
+          chezmoi apply --dry-run --verbose --no-tty --mode=symlink
           --source "$GITHUB_WORKSPACE"
           --destination "$RUNNER_TEMP/home"
           --config "$RUNNER_TEMP/chezmoi.toml"

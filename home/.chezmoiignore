@@ -5,4 +5,5 @@ Library
 .config/k9s
 .config/systemd
 .config/ghostty/linux-local
+.local/bin/theme-monitor
 {{ end }}

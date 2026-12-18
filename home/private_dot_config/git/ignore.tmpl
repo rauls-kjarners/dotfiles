@@ -1,3 +1,11 @@
-{{ include "../git/gitignore_global" -}}
+.phpactor.json
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+**/.claude/settings.local.json
 {{ $local := joinPath .chezmoi.homeDir ".gitignore_global.local" -}}
 {{ if stat $local }}{{ include $local }}{{ end -}}

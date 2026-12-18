@@ -1,7 +1,8 @@
 {{ if eq .chezmoi.os "linux" -}}
 #!/usr/bin/env bash
 set -euo pipefail
-# unit hash: {{ include "private_dot_config/systemd/user/theme-monitor.service.tmpl" | sha256sum }}
+# unit hash: {{ include "private_dot_config/systemd/user/theme-monitor.service" | sha256sum }}
+# monitor script hash: {{ include "private_dot_local/bin/theme-monitor" | sha256sum }}
 # flatpaks hash: {{ include "../linux/flatpaks.txt" | sha256sum }}
 # distrobox hash: {{ include "../linux/distrobox.ini" | sha256sum }}
 systemctl --user daemon-reload

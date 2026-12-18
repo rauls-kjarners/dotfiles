@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# mise config hash: {{ include "../mise/config.toml" | sha256sum }}
+# mise config hash: {{ include "private_dot_config/mise/config.toml" | sha256sum }}
 mise trust ~/.config/mise/config.toml
 mise install

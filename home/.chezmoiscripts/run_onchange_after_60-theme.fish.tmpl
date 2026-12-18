@@ -1,7 +1,8 @@
 #!/usr/bin/env fish
 # switch_theme writes generated configs from these files; rerun it when any changes.
-{{- range list "fish/functions/switch_theme.fish" "zellij/config-base.kdl" "btop/btop-base.conf" "lazydocker/config-base.yml" "lazydocker/theme-dark.yml" "lazydocker/theme-light.yml" "pgcli/config-base" "pgcli/theme-dark" "pgcli/theme-light" "tealdeer/config-base.toml" "tealdeer/theme-dark.toml" "tealdeer/theme-light.toml" "yazi/theme-dark.toml" "yazi/theme-light.toml" }}
-# {{ . }}: {{ include (joinPath ".." .) | sha256sum }}
+# switch_theme.fish: {{ include "private_dot_config/private_fish/functions/switch_theme.fish" | sha256sum }}
+{{- range glob (joinPath .chezmoi.sourceDir "private_dot_local/share/switch_theme/*/*") }}
+# {{ trimPrefix $.chezmoi.sourceDir . }}: {{ include . | sha256sum }}
 {{- end }}
 set -l theme $_switch_theme_active
 set -eU _switch_theme_active

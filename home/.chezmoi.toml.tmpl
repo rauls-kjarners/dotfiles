@@ -1,1 +1,4 @@
 sourceDir = {{ .chezmoi.workingTree | quote }}
+# Symlink plain files to the source so edits in $HOME land in the repo.
+# Scripts keep their executable bit from git, so they must not use executable_.
+mode = "symlink"

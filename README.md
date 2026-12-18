@@ -21,7 +21,15 @@ To install all tools, link all configurations, and set up the environment native
 just setup
 ```
 
-[chezmoi](https://www.chezmoi.io/) manages the home directory from `home/`. Most entries there are symlinks to the per-tool folders, so edits in either place change the repo. Setup steps live in `home/.chezmoiscripts/` and rerun when their inputs change.
+[chezmoi](https://www.chezmoi.io/) manages the home directory from `home/`, in [symlink mode](https://www.chezmoi.io/reference/configuration-file/variables/#mode): each file in `home/` is linked to its place in `$HOME`, so edits in either place change the repo.
+
+| Path                                         | Purpose                                                          |
+| -------------------------------------------- | ---------------------------------------------------------------- |
+| `home/`                                      | Files under their chezmoi target names (`dot_config/…`)          |
+| `home/.chezmoiscripts/`                      | Setup scripts; each reruns when its input changes                |
+| `home/private_dot_local/share/switch_theme/` | Base configs and dark/light fragments that `switch_theme` merges |
+| `Brewfile`, `linux/`                         | Packages, Flatpaks and Distrobox containers                      |
+| `vimium/`                                    | Vimium C options to import by hand                               |
 
 - Preview changes: `chezmoi diff`
 - Apply changes: `chezmoi apply`
