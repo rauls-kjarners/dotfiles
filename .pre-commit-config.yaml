@@ -18,6 +18,12 @@ repos:
     hooks:
       - id: shellcheck
         exclude: \.tmpl$
+  - repo: https://github.com/scop/pre-commit-shfmt
+    rev: v3.15.0-1
+    hooks:
+      - id: shfmt
+        args: [--write, --indent=4]
+        exclude: \.tmpl$
   - repo: https://github.com/DavidAnson/markdownlint-cli2
     rev: v0.25.0
     hooks:
