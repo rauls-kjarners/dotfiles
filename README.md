@@ -7,10 +7,10 @@ Uses **Homebrew** and **Mise** for native OS package management, ensuring perfec
 ## 📦 Prerequisites
 
 1. Install [Homebrew](https://brew.sh/)
-2. Install the `just` command runner:
+2. Install `just` and `chezmoi`:
 
    ```sh
-   brew install just
+   brew install just chezmoi
    ```
 
 ## 🚀 Installation
@@ -21,9 +21,15 @@ To install all tools, link all configurations, and set up the environment native
 just setup
 ```
 
+[chezmoi](https://www.chezmoi.io/) manages the home directory from `home/`. Most entries there are symlinks to the per-tool folders, so edits in either place change the repo. Setup steps live in `home/.chezmoiscripts/` and rerun when their inputs change.
+
+- Preview changes: `chezmoi diff`
+- Apply changes: `chezmoi apply`
+- Install the git hooks: `pre-commit install`
+
 ### 📝 Post-Install / First Run
 
-1. **Neovim**: `just setup` clones and links the external Neovim config automatically. Re-run `just setup-nvim` to update.
+1. **Neovim**: `just setup` clones the external Neovim config to `../nvim-config` and links it.
 2. **Browser (Tridactyl)**: Run `:installnative` in the browser and execute the downloaded script to enable native messaging. Then run `source ~/.config/tridactyl/tridactylrc`.
 
 ## 📂 Architecture & Core Tools
@@ -68,15 +74,12 @@ Provides JetBrains IDEs with the custom `j k l ;` motion layout, matching the Ne
 
 Uses a unified `justfile` to provide a seamless setup and update experience:
 
-| Command            | Description                                                                 |
-| ------------------ | --------------------------------------------------------------------------- |
-| `just update`      | The daily driver: topgrade (brew, mise, fisher…) + updates Antigravity CLI. |
-| `just clean`       | Cleans up Homebrew caches.                                                  |
-| `just setup-nvim`  | Bootstraps Neovim by cloning the external config repo and linking it.       |
-| `just clean-nvim`  | Wipes Neovim data/cache directories (`~/.local/share/nvim`, etc.).          |
-| `just install-agy` | Native auto-installer for the Antigravity CLI wrapper.                      |
-| `just link`        | Safely creates/refreshes all configuration symlinks.                        |
-| `just mac-setup`   | Installs JetBrains Mono, configures `dark-notify`, and sets macOS defaults. |
+| Command           | Description                                                        |
+| ----------------- | ------------------------------------------------------------------ |
+| `just setup`      | Runs `chezmoi init --apply`: installs packages and links configs.  |
+| `just update`     | The daily driver: topgrade (brew, mise, fisher, chezmoi…).         |
+| `just clean`      | Cleans up Homebrew caches.                                         |
+| `just clean-nvim` | Wipes Neovim data/cache directories (`~/.local/share/nvim`, etc.). |
 
 ## 🖥️ Terminals & Theme Switching
 

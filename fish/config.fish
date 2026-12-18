@@ -63,7 +63,7 @@ if status is-interactive
     end
 
     # Always call switch_theme; it has its own fast-bailout check to ensure
-    # configs haven't been overwritten by `just link` / `just setup`.
+    # configs haven't been overwritten by `chezmoi apply`.
     switch_theme "$_desired_theme"
 
     # ====================

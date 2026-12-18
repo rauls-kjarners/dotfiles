@@ -2,7 +2,7 @@
 assume_yes = true
 disable = [
     "containers", "waydroid", "toolbx",           # blind image updates / distro conflicts
-    "antigravity",                                # hangs / managed via install-agy
+    "antigravity",                                # hangs / installed by a chezmoi run_once script
     "mas", "system",                              # requires sudo; macOS software update
     "pnpm", "helm", "julia", "helix",             # not in use
     "vim",                                        # nvim-config is an external repo; plugins managed there

@@ -1,0 +1,3 @@
+{{ include "../git/gitignore_global" -}}
+{{ $local := joinPath .chezmoi.homeDir ".gitignore_global.local" -}}
+{{ if stat $local }}{{ include $local }}{{ end -}}

@@ -1,0 +1,10 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env bash
+set -euo pipefail
+# plist hash: {{ include "private_Library/LaunchAgents/com.user.dark-mode-notify.plist.tmpl" | sha256sum }}
+defaults write -g KeyRepeat -int 2
+defaults write -g InitialKeyRepeat -int 15
+agent=gui/$(id -u)/com.user.dark-mode-notify
+launchctl bootout "$agent" 2>/dev/null || true
+launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.user.dark-mode-notify.plist
+{{ end -}}

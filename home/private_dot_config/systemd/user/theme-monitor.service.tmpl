@@ -3,7 +3,7 @@ Description=Theme Monitor for Fish and Delta
 After=graphical-session.target
 
 [Service]
-ExecStart=%h/Projects/dotfiles/linux/theme-monitor.sh
+ExecStart={{ joinPath .chezmoi.workingTree "linux/theme-monitor.sh" }}
 Restart=always
 
 [Install]

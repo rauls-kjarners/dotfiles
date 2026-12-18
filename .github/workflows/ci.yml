@@ -22,3 +22,21 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: brew bundle list --all --file=Brewfile
+
+  chezmoi:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - if: runner.os == 'Linux'
+        run: sudo snap install chezmoi --classic
+      - if: runner.os == 'macOS'
+        run: brew install chezmoi
+      - name: Render every target and script into an empty home
+        run: >-
+          chezmoi apply --dry-run --verbose --no-tty
+          --source "$GITHUB_WORKSPACE"
+          --destination "$RUNNER_TEMP/home"
+          --config "$RUNNER_TEMP/chezmoi.toml"
