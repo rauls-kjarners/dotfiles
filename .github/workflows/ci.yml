@@ -40,6 +40,8 @@ jobs:
         run: sudo snap install chezmoi --classic
       - if: runner.os == 'macOS'
         run: brew install chezmoi
+      # chezmoi's glob changes into the destination, which must exist.
+      - run: mkdir -p "$RUNNER_TEMP/home"
       - name: Render every target and script into an empty home
         run: >-
           chezmoi apply --dry-run --verbose --no-tty --mode=symlink
