@@ -2,7 +2,7 @@
 # NOTE: can be combined with tmTheme (sublime colorshceme file) for preview code highlight
 # syntect_theme = "path/to/tmTheme"
 
-cwd = { fg = "#ebdbb2", italic = true }
+cwd = { fg = "#45707a", italic = true }
 
 # Hovered
 hovered         = { bg = "#f2e5bc" }
@@ -150,10 +150,10 @@ rules = [
     # { mime = "inode/x-empty", fg = "#c14a4a" },
 
     # Special files
-    { name = "*", is = "orphan", bg = "#c14a4a" },
-    { name = "*", is = "exec", fg = "#6c782e" },
+    { url = "*", is = "orphan", bg = "#c14a4a" },
+    { url = "*", is = "exec", fg = "#6c782e" },
 
     # Fallback
-    { name = "*/", fg = "#45707a" },
-    { name = "*", fg = "#3c3836" },
+    { url = "*/", fg = "#45707a" },
+    { url = "*", fg = "#3c3836" },
 ]

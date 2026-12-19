@@ -36,14 +36,8 @@ if status is-interactive
     # ====================
     set -gx EDITOR nvim
     set -gx VISUAL nvim
-    # bat theme fallback for Linux / before first switch_theme call.
-    # On macOS, switch_theme (below) overwrites this as a universal var (-Ux),
-    # so it propagates live to open shells without a terminal restart.
-    if test "$_switch_theme_active" = light
-        set -gx BAT_THEME gruvbox-light
-    else
-        set -gx BAT_THEME gruvbox-dark
-    end
+    # Inherited copies of switch_theme's universal variables become globals and would shadow later switches.
+    set -e -g BAT_THEME FZF_DEFAULT_OPTS GLAMOUR_STYLE
 
     # Apply theme matching current OS dark/light mode.
     # The OS-level daemon (launchd/systemd) live-switches open shells when appearance changes,

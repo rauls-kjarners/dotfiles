@@ -13,5 +13,4 @@ uv     = "latest"
 # Language Servers & Dev Tools
 # ====================
 "github:phpactor/phpactor"    = "latest"
-"go:golang.org/x/tools/gopls" = "latest"
 # "github:jorgsowa/php-lsp" = "latest"

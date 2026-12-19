@@ -37,7 +37,6 @@ brew "glow"
 brew "tealdeer"
 brew "jira-cli"
 brew "make"
-brew "shellcheck"
 brew "gnu-sed"
 brew "coreutils"
 brew "sevenzip"
@@ -57,8 +56,6 @@ brew "wget"
 brew "curl"
 brew "gzip"
 brew "luarocks"
-brew "stylua"
-brew "markdownlint-cli2"
 
 # ====================
 # Documents & Graphics
