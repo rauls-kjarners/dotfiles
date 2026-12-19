@@ -12,5 +12,5 @@ uv     = "latest"
 # ====================
 # Language Servers & Dev Tools
 # ====================
-"github:phpactor/phpactor"    = "latest"
+"github:phpactor/phpactor" = "latest"
 # "github:jorgsowa/php-lsp" = "latest"
