@@ -1,10 +1,10 @@
+# Movement keys match the Neovim setup: j=left k=down l=up ;=right.
 [mgr]
 prepend_keymap = [
-    # Shift HJKL to JKL;
-    { on = ["j"], run = "leave", desc = "Go back to the parent directory (Left)" },
-    { on = ["k"], run = "arrow 1", desc = "Move cursor down (Down)" },
-    { on = ["l"], run = "arrow -1", desc = "Move cursor up (Up)" },
-    { on = [";"], run = "enter", desc = "Enter the child directory (Right)" },
+    { on = "j", run = "leave", desc = "Go back to the parent directory (Left)" },
+    { on = "k", run = "arrow 1", desc = "Move cursor down (Down)" },
+    { on = "l", run = "arrow -1", desc = "Move cursor up (Up)" },
+    { on = ";", run = "enter", desc = "Enter the child directory (Right)" },
 ]
 
 [tasks]
