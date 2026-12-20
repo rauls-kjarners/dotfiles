@@ -1,13 +1,9 @@
-# ====================
 # Editors & Multiplexers
-# ====================
 brew "neovim"
 brew "zellij"
 brew "herdr"
 
-# ====================
 # Git & CLI Utilities
-# ====================
 brew "fish"
 brew "fisher"
 brew "just"
@@ -41,33 +37,25 @@ brew "gnu-sed"
 brew "coreutils"
 brew "sevenzip"
 
-# ====================
 # Data Processors
-# ====================
 brew "jq"
 brew "htmlq"
 brew "yq"
 
-# ====================
 # Neovim / LSP Dependencies
-# ====================
 brew "unzip"
 brew "wget"
 brew "curl"
 brew "gzip"
 brew "luarocks"
 
-# ====================
 # Documents & Graphics
-# ====================
 brew "imagemagick"
 brew "ghostscript"
 brew "mermaid-cli"
 brew "tectonic"
 
-# ====================
 # Containers, Kubernetes & Cloud
-# ====================
 brew "lazydocker"
 brew "k9s"
 brew "lazysql"
@@ -84,9 +72,7 @@ brew "sops"
 brew "docker-credential-helper"
 brew "docker-credential-helper-ecr"
 
-# ====================
 # macOS Specific (Brews, App Store, Casks)
-# ====================
 if OS.mac?
   # Brews
   brew "pngpaste"

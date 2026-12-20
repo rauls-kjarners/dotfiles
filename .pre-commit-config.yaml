@@ -25,6 +25,15 @@ repos:
       - id: shfmt
         args: [--write, --indent=4]
         exclude: \.tmpl$
+  - repo: https://github.com/editorconfig-checker/editorconfig-checker.python
+    rev: 3.11.1
+    hooks:
+      - id: editorconfig-checker
+        alias: ec
+  - repo: https://github.com/JohnnyMorganz/StyLua
+    rev: v2.7.0
+    hooks:
+      - id: stylua-github
   - repo: https://github.com/ComPWA/taplo-pre-commit
     rev: v0.9.3
     hooks:
@@ -54,3 +63,8 @@ repos:
         language: system
         entry: fish_indent --check
         types: [fish]
+      - id: just-fmt
+        name: just --fmt
+        language: system
+        entry: just --fmt --check --unstable --justfile
+        files: ^justfile$

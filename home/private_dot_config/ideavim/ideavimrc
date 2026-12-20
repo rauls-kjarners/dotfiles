@@ -1,14 +1,9 @@
-" .ideavimrc v2
-
 "" --- OPTIONS ---
 set scrolloff=5
 set incsearch
 set hlsearch
 set ideajoin
-" set idearefactormode=keep
 set clipboard=unnamedplus,ideaput
-" set trackactionids
-" set ideastatusicon=gray
 set matchpairs+=<:>
 
 " Don't use Ex mode, use Q for formatting.
@@ -16,23 +11,16 @@ nnoremap Q gq
 
 "" --- PLUGINS ---
 Plug 'chrisbra/matchit'
-" Plug 'justinmk/vim-sneak'
 Plug 'machakann/vim-highlightedyank'
-" Plug 'terryma/vim-multiple-cursors'
 Plug 'tommcdo/vim-exchange'
 Plug 'tpope/vim-commentary'
 Plug 'tpope/vim-surround'
-" Plug 'vim-scripts/ReplaceWithRegister'
 set anyobject
 set dial
-" set quickscope
 set which-key
 set notimeout
 
 let mapleader = " "
-
-" let g:WhichKey_FontSize = "13"
-" let g:WhichKey_FontFamily = "JetBrains Mono"
 
 "" --- CUSTOM NAVIGATION ---
 " Shifted right: j=left, k=down, l=up, ;=right
@@ -44,23 +32,8 @@ noremap ; l
 " NOTE: this is also overridden by flash.repeat below — intentional since Flash replaces f/F/t/T
 noremap ' ;
 
-" --- SUB-WORD (CAMELCASE) NAVIGATION ---
-" Using JetBrains native word jumps instead of standard vim words
-" noremap w [w
-" noremap e ]w
-" noremap b [b
-" noremap ge ]b
-
-" Clear search highlights
 nnoremap <Esc> :nohlsearch<CR>
 
-" Scroll half a page
-" nnoremap K <C-d>
-" vnoremap K <C-d>
-" nnoremap L <C-u>
-" vnoremap L <C-u>
-
-" Open config file
 nnoremap <leader>cc :edit ~/.config/ideavim/ideavimrc<CR>
 
 " --- DIAL ---
@@ -71,44 +44,18 @@ nnoremap <C-x> :DialDecrement<CR>
 " --- FLASH ---
 nmap s  :action flash.search<CR>
 xmap s  :action flash.search<CR>
-" enhance vim f (find for char in characters to the right of the current cursor)
 nmap f  :action flash.find<CR>
 xmap f  :action flash.find<CR>
-" enhance vim F (find for char in characters to the left of the current cursor)
 nmap F  :action flash.find_backward<CR>
 xmap F  :action flash.find_backward<CR>
-" enhance vim t (till for char in characters to the right of the current cursor)
 nmap t  :action flash.till<CR>
 xmap t  :action flash.till<CR>
-" enhance vim T (till for char in characters to the left of the current cursor)
 nmap T  :action flash.till_backward<CR>
 xmap T  :action flash.till_backward<CR>
-" enhance vim ; (Repeat the last f/F/t/T search)
 nmap '  :action flash.repeat<CR>
 xmap '  :action flash.repeat<CR>
-" enhance vim , (Repeat the last f/F/t/T search backward)
 nmap " :action flash.repeat_backward<CR>
 xmap " :action flash.repeat_backward<CR>
-
-"" --- MULTIPLE CURSORS ---
-" nmap <C-n> <Plug>NextWholeOccurrence
-" xmap <C-n> <Plug>NextWholeOccurrence
-" nmap g<C-n> <Plug>NextOccurrence
-" xmap g<C-n> <Plug>NextOccurrence
-" xmap <C-x> <Plug>SkipOccurrence
-" xmap <C-p> <Plug>RemoveOccurrence
-" nmap <leader><C-n> <Plug>AllWholeOccurrences
-" xmap <leader><C-n> <Plug>AllWholeOccurrences
-" nmap <leader>g<C-n> <Plug>AllOccurrences
-" xmap <leader>g<C-n> <Plug>AllOccurrences
-
-"" --- QUICKSCOPE ---
-" Only show highlights when actively preparing to jump
-" let g:qs_highlight_on_keys = ['f', 'F', 't', 'T']
-
-"" --- SNEAK ---
-" nmap s <Plug>Sneak_s
-" nmap S <Plug>Sneak_S
 
 "" --- UI & NAVIGATION ---
 nnoremap <leader>e :action ActivateProjectToolWindow<CR>
@@ -189,7 +136,6 @@ nnoremap <leader>sp :action SelectInProjectView<CR>
 nnoremap <leader>cp :action CopyReference<CR>
 
 "" --- GIT ---
-" nnoremap <leader>gg :action ActivateVersionControlToolWindow<CR>
 nnoremap <leader>gb :action Annotate<CR>
 nnoremap <leader>gg :action LazyGit.Open<CR>
 

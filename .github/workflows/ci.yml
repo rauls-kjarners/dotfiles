@@ -17,6 +17,8 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: sudo apt-get update && sudo apt-get install -y fish
+      # Pinned: apt's just is years old, and just --fmt output differs across versions.
+      - run: uv tool install rust-just==1.60.0
       - run: uvx pre-commit run --all-files --show-diff-on-failure
 
   brewfile:

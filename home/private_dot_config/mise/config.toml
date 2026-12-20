@@ -1,7 +1,4 @@
 [tools]
-# ====================
-# Core Languages & Runtimes
-# ====================
 bun    = "latest"
 go     = "latest"
 node   = "lts"
@@ -9,8 +6,4 @@ python = "latest"
 rust   = "latest"
 uv     = "latest"
 
-# ====================
-# Language Servers & Dev Tools
-# ====================
 "github:phpactor/phpactor" = "latest"
-# "github:jorgsowa/php-lsp" = "latest"

@@ -44,5 +44,4 @@ disable = [
 greedy_latest = true # wezterm@nightly is version :latest; skipped otherwise
 
 [linux]
-# Enable rpm-ostree updates (immutable Linux distros)
 rpm_ostree = true
