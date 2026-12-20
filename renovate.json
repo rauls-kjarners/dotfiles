@@ -3,9 +3,16 @@
   "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
   "automerge": true,
   "automergeType": "branch",
+  "minimumReleaseAge": "3 days",
   "pre-commit": {
     "enabled": true
   },
+  "packageRules": [
+    {
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    }
+  ],
   "customManagers": [
     {
       "customType": "regex",
