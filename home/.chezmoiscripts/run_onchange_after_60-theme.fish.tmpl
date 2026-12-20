@@ -4,8 +4,6 @@
 {{- range glob (joinPath .chezmoi.sourceDir "private_dot_local/private_share/switch_theme/*/*") }}
 # {{ trimPrefix $.chezmoi.sourceDir . }}: {{ include . | sha256sum }}
 {{- end }}
-set -l theme $_switch_theme_active
-set -eU _switch_theme_active
-if test -n "$theme"
-    switch_theme $theme
+if set -q _switch_theme_active
+    switch_theme --force $_switch_theme_active
 end

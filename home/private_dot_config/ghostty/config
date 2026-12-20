@@ -1,32 +1,14 @@
-# =============================================================================
-# Ghostty config
-# =============================================================================
-
-# ====================
-# Font
-# ====================
 font-family = JetBrains Mono Nerd Font
 font-size = 14
 adjust-cell-height = 25%
 font-thicken = true
-# font-style = Medium
 
-# ====================
-# Theme (native OS dark/light auto-switch)
-# Both are Ghostty built-in themes — no custom theme files needed.
-# ====================
 theme = light:Gruvbox Light Hard,dark:Gruvbox Dark Hard
 
-# ====================
-# Cursor
-# ====================
 cursor-style = bar
 cursor-style-blink = true
 shell-integration-features = no-cursor
 
-# ====================
-# Window
-# ====================
 macos-option-as-alt = true
 macos-titlebar-style = hidden
 macos-non-native-fullscreen = true
@@ -35,12 +17,9 @@ window-padding-balance = true
 macos-icon-ghost-color = "#d3869b"
 macos-icon-screen-color = "#1d2021"
 
-# ====================
-# Terminal Behavior
-# ====================
 right-click-action = paste
 copy-on-select = clipboard
 mouse-scroll-multiplier = precision:0.5,discrete:0.8
 
-# Load Linux-specific keybinds (ignored if file is missing, like on macOS)
+# "?" makes the include optional; linux-local is not deployed on macOS.
 config-file = ?linux-local

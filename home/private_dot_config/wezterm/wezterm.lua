@@ -7,7 +7,6 @@ config.font_size = 14.0
 config.default_cursor_style = "BlinkingBar"
 config.scrollback_lines = 10000
 
--- Auto-switch themes based on OS Dark/Light mode
 local appearance = wezterm.gui and wezterm.gui.get_appearance() or "Dark"
 
 if appearance:find("Dark") then
@@ -27,6 +26,11 @@ end
 config.window_decorations = "RESIZE"
 config.window_background_opacity = 1.0
 config.enable_tab_bar = false
+
+-- Works around a rendering bug after the Windows lock screen.
+if wezterm.target_triple == "x86_64-pc-windows-msvc" then
+	config.front_end = "OpenGL"
+end
 
 config.native_macos_fullscreen_mode = false
 
@@ -60,11 +64,20 @@ config.keys = {
 	},
 }
 
--- macOS specific bindings (Option as Alt)
-if wezterm.target_triple == "aarch64-apple-darwin" or wezterm.target_triple == "x86_64-apple-darwin" then
+if wezterm.target_triple == "x86_64-pc-windows-msvc" then
+	config.font_size = 10.0
+	config.default_prog = { "wsl.exe", "-d", "NixOS", "--cd", "~" }
+	-- \x17 is Ctrl+W: delete the previous word.
+	table.insert(config.keys, {
+		key = "Backspace",
+		mods = "CTRL",
+		action = wezterm.action.SendString("\x17"),
+	})
+elseif wezterm.target_triple == "aarch64-apple-darwin" then
+	-- Option acts as Alt.
 	config.send_composed_key_when_left_alt_is_pressed = false
 	config.send_composed_key_when_right_alt_is_pressed = false
-	-- macOS: Cmd+Backspace to delete line (Ctrl+U)
+	-- \x15 is Ctrl+U: delete the line.
 	table.insert(config.keys, {
 		key = "Backspace",
 		mods = "CMD",
@@ -73,13 +86,11 @@ if wezterm.target_triple == "aarch64-apple-darwin" or wezterm.target_triple == "
 end
 
 config.mouse_bindings = {
-	-- 1. Right-click to paste from the system clipboard
 	{
 		event = { Down = { streak = 1, button = "Right" } },
 		mods = "NONE",
 		action = wezterm.action.PasteFrom("Clipboard"),
 	},
-	-- 2. Automatically copy to system clipboard when releasing the left mouse button after selecting text
 	{
 		event = { Up = { streak = 1, button = "Left" } },
 		mods = "NONE",

@@ -31,6 +31,8 @@ just setup
 | `Brewfile`, `linux/`                                 | Packages, Flatpaks and Distrobox containers                      |
 | `vimium/`                                            | Vimium C options to import by hand                               |
 
+[nix-config](https://github.com/rauls-kjarners/nix-config) (NixOS-WSL) links its app configs straight to files in `home/`. Renaming or moving a shared file there breaks that link until nix-config follows.
+
 - Preview changes: `chezmoi diff`
 - Apply changes: `chezmoi apply`
 - Install the git hooks: `pre-commit install`
@@ -94,6 +96,6 @@ Uses a unified `justfile` to provide a seamless setup and update experience:
 Dynamic theme switching architecture:
 
 1. **Terminal GUI**: WezTerm, Ghostty, and Herdr query the OS for Dark/Light mode and switch automatically using built-in original Gruvbox themes.
-2. **CLI Tools (Zellij, Bat, Btop, K9s, lazygit, yazi…)**: The `switch_theme dark|light` fish function rewrites all CLI configs in place with native Gruvbox Material themes.
+2. **CLI Tools (Zellij, Bat, Btop, delta, fzf, yazi, lazydocker, pgcli, tealdeer, glamour…)**: The `switch_theme dark|light` fish function rewrites their configs with native Gruvbox Material themes. lazygit follows the terminal appearance itself; K9s stays dark.
    - **macOS**: `dark-notify` runs as a `launchd` user agent; it calls `switch_theme <mode>` on startup and on every Appearance change.
    - **Linux**: A `systemd` user service watches for theme changes and calls `switch_theme`.

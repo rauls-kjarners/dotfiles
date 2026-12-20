@@ -6,5 +6,10 @@ defaults write -g KeyRepeat -int 2
 defaults write -g InitialKeyRepeat -int 15
 agent=gui/$(id -u)/com.user.dark-mode-notify
 launchctl bootout "$agent" 2>/dev/null || true
+# bootout returns before the job is gone, and bootstrapping it then fails with error 5.
+for _ in {1..50}; do
+    launchctl print "$agent" >/dev/null 2>&1 || break
+    sleep 0.1
+done
 launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.user.dark-mode-notify.plist
 {{ end -}}

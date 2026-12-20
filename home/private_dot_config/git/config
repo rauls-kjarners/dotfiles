@@ -41,21 +41,30 @@
     hunk-header-decoration-style = "#ebdbb2 box"
     hunk-header-file-style = "#45707a"
     hunk-header-line-number-style = "#b47109"
-    minus-style = "syntax #f2e3ce"
-    minus-non-emph-style = "syntax #f2e3ce"
-    minus-emph-style = "syntax #e2d3be"
-    minus-empty-line-marker-style = "syntax #f2e3ce"
+    minus-style = "syntax #f0c6c6"
+    minus-non-emph-style = "syntax #f0c6c6"
+    minus-emph-style = "syntax #eeb6b6"
+    minus-empty-line-marker-style = "syntax #f0c6c6"
     line-numbers-minus-style = "#c14a4a"
-    plus-style = "syntax #e4e9cd"
-    plus-non-emph-style = "syntax #e4e9cd"
-    plus-emph-style = "syntax #d4d9bd"
-    plus-empty-line-marker-style = "syntax #e4e9cd"
+    plus-style = "syntax #d8e5cd"
+    plus-non-emph-style = "syntax #d8e5cd"
+    plus-emph-style = "syntax #c8d5bd"
+    plus-empty-line-marker-style = "syntax #d8e5cd"
     line-numbers-plus-style = "#6c782e"
     line-numbers-zero-style = "#ebdbb2"
 
 [user]
     name = Rauls Kjarners
     email = rauls.kjarners@gmail.com
+
+# An empty helper clears inherited helpers, so only gh answers for GitHub.
+[credential "https://github.com"]
+    helper =
+    helper = !gh auth git-credential
+
+[credential "https://gist.github.com"]
+    helper =
+    helper = !gh auth git-credential
 
 [filter "lfs"]
     clean = git-lfs clean -- %f

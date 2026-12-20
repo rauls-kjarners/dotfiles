@@ -1,14 +1,14 @@
-# default recipe presents an interactive menu using gum
+# Pick a recipe with gum, or list them without it
 default:
-    @if command -v gum > /dev/null; then \
-        just $(just --summary | tr ' ' '\n' | gum choose --header "Select a recipe to run:"); \
+    @if command -v gum >/dev/null; then \
+        recipe=$(just --summary | tr ' ' '\n' | grep -vx default | gum choose --header "Select a recipe to run:") && just "$recipe"; \
     else \
         just --list; \
     fi
 
 # Install packages, link configs and run setup scripts
 setup:
-    chezmoi init --apply --source {{justfile_directory()}}
+    chezmoi init --apply --source {{ justfile_directory() }}
 
 # Update system packages and dotfile-managed tools
 update:
