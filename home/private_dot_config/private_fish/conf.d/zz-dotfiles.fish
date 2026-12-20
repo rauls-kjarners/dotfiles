@@ -56,8 +56,6 @@ if status is-interactive
         end
     end
 
-    # Always call switch_theme; it has its own fast-bailout check to ensure
-    # configs haven't been overwritten by `chezmoi apply`.
     switch_theme "$_desired_theme"
 
     # ====================

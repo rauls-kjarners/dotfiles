@@ -6,20 +6,8 @@ function switch_theme --description "Switch system themes between dark and light
         return 1
     end
 
-    # Skip if theme is already active AND the live zellij config already reflects it
-    # (guards against persisted-but-broken state where _switch_theme_active is set
-    # but the on-disk configs hold empty values from a previous bad write).
     if test "$theme" = "$_switch_theme_active"
-        set -l _expected_zj_theme gruvbox-dark
-        if test "$theme" = light
-            set _expected_zj_theme gruvbox-light
-        end
-        if not test -f "$HOME/.config/zellij/config.kdl"
-            # Config missing — fall through to (re)create it
-        else if string match -rq "^theme \"$_expected_zj_theme\"" (cat "$HOME/.config/zellij/config.kdl")
-            return 0
-        end
-        # else: file exists but theme line doesn't match — fall through to re-apply
+        return 0
     end
 
     # Base configs and theme fragments that chezmoi installs for this function.

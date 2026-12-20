@@ -7,5 +7,5 @@
 ehthumbs.db
 Thumbs.db
 **/.claude/settings.local.json
-{{ $local := joinPath .chezmoi.homeDir ".gitignore_global.local" -}}
+{{ $local := joinPath .chezmoi.homeDir ".config/git/ignore.local" -}}
 {{ if stat $local }}{{ include $local }}{{ end -}}
