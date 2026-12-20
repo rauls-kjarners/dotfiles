@@ -100,7 +100,6 @@ if OS.mac?
   cask "ngrok"
   cask "obsidian"
   cask "orbstack"
-  cask "raycast"
   cask "sentry-cli"
   cask "session-manager-plugin"
   cask "suspicious-package"
