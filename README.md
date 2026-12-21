@@ -2,7 +2,7 @@
 
 Cross-platform dotfiles for Linux and macOS. Features a unified Gruvbox Dark / Light theme that auto-switches with the OS, and ergonomic keyboard mappings (`j k l ;` instead of `h j k l`).
 
-Uses **Homebrew** and **Mise** for native OS package management, ensuring perfect compatibility with enterprise EDR/security policies.
+Uses **Homebrew** and **Mise** for native OS package management, ensuring perfect compatibility with enterprise EDR/security policies. mise, npm, bun, uv and cargo skip releases younger than 3 days, so a hijacked release is usually pulled before it reaches this machine.
 
 ## 📦 Prerequisites
 

@@ -7,3 +7,6 @@ rust   = "latest"
 uv     = "latest"
 
 "github:phpactor/phpactor" = "latest"
+
+[settings]
+minimum_release_age = "3d"
