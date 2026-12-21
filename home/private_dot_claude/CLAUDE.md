@@ -22,4 +22,4 @@
 
 ## Reviews
 
-When I ask for a review, run `/code-review medium --include-nits --max-findings all`, unless I name another reviewer or level.
+When the user asks for a review, run `/code-review medium --include-nits --max-findings all`, unless the user names another reviewer or level.
