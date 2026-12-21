@@ -36,4 +36,4 @@ When a prior review is provided, check whether its findings are resolved and rev
 
 ## Git
 
-**Never commit without permission.** NEVER run `git commit` or `git push` unless the user has explicitly requested or approved it.
+**Never push without permission.** NEVER run `git push` unless the user has explicitly requested or approved it.
