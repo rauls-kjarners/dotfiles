@@ -1,9 +1,9 @@
 ---
-name: review-loop
+name: code-review-loop
 description: Review changes with /code-review in rounds until a round leaves nothing to fix. Verify each fix by running it before the next round. Use when the user asks for a review loop or to review until clean.
 ---
 
-# Review loop
+# Code review loop
 
 Repeat steps 2 to 4 until a round has no accepted findings. There is no round limit.
 
