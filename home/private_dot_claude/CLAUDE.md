@@ -22,6 +22,4 @@
 
 ## Reviews
 
-Group findings by label, in order: `bug`, `risk` (hazard visible in the code, not speculation), `style`, `nit`. Mark every `bug`/`risk` `high`, `medium`, or `low` severity and sort its group by it. Omit empty groups. Judge against modern strict practice, not just validity. Don't hunt for findings to fill categories. Every `style`/`nit` must cite its basis: repo convention (file:line), linter/static-analysis config, or a recognized standard (language docs/RFC, PSR/PER, framework docs, strict static-analysis rules). No basis, no finding. A suggestion must move code toward that basis; swapping between equally backed options is not a finding. Review the changed code (or the stated scope); flag untouched code only for `bug`/`risk`. End with a verdict: `ready` when no `bug`/`risk` remains, even if `style`/`nit` are listed. "No findings" is a valid result.
-
-When a prior review is provided, check whether its findings are resolved and review only the lines the fixes changed: `bug`/`risk` anywhere in them, `style`/`nit` only if introduced by the fix. Skipped `style`/`nit` from the prior review are not new findings.
+When I ask for a review, run `/code-review medium --include-nits --max-findings all`, unless I name another reviewer or level. If you are a review subagent, review directly.
