@@ -1,11 +1,11 @@
 [style.command_name]
-foreground = { rgb = { r = 226, g = 204, b = 169 } }
+foreground = { rgb = { r = 235, g = 219, b = 178 } }
 
 [style.example_text]
 foreground = { rgb = { r = 146, g = 131, b = 116 } }
 
 [style.example_code]
-foreground = { rgb = { r = 169, g = 182, b = 101 } }
+foreground = { rgb = { r = 184, g = 187, b = 38 } }
 
 [style.example_variable]
-foreground = { rgb = { r = 216, g = 166, b = 87 } }
+foreground = { rgb = { r = 250, g = 189, b = 47 } }

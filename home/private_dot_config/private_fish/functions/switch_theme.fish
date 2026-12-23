@@ -18,35 +18,35 @@ function switch_theme --description "Switch system themes between dark and light
     # set -f, not set -l: block-scoped variables vanish when the if/else ends.
     if test "$theme" = dark
         set -f p_normal ebdbb2
-        set -f p_command 89b482
+        set -f p_command 8ec07c
         set -f p_keyword d3869b
-        set -f p_quote d8a657
+        set -f p_quote fabd2f
         set -f p_redirect ebdbb2
-        set -f p_end e78a4e
-        set -f p_error ea6962
-        set -f p_param 7daea3
+        set -f p_end fe8019
+        set -f p_error fb4934
+        set -f p_param 83a598
         set -f p_comment 928374
         set -f p_match_bg 3c3836
         set -f p_sel_bg 504945
         set -f p_search_fg ebdbb2
-        set -f p_operator e78a4e
+        set -f p_operator fe8019
         set -f p_escape d3869b
-        set -f p_cwd 7daea3
-        set -f p_cwd_root ea6962
+        set -f p_cwd 83a598
+        set -f p_cwd_root fb4934
         set -f p_autosugg 928374
-        set -f p_user a9b665
+        set -f p_user b8bb26
         set -f p_host ebdbb2
         set -f p_pager_desc 928374
         set -f p_pager_prog_fg ebdbb2
         set -f p_pager_prog_bg 3c3836
         set -f p_pager_compl ebdbb2
         set -f p_pager_sel_bg 504945
-        set -f fzf_opts "--color=fg:#ebdbb2,bg:#1d2021,hl:#89b482 --color=fg+:#ebdbb2,bg+:#3c3836,hl+:#89b482 --color=info:#e78a4e,prompt:#89b482,pointer:#ea6962 --color=marker:#ea6962,spinner:#ea6962,header:#a9b665"
-        set -f h_pwd 7daea3
-        set -f h_git a9b665
-        set -f h_error ea6962
+        set -f fzf_opts "--color=fg:#ebdbb2,bg:#1d2021,hl:#8ec07c --color=fg+:#ebdbb2,bg+:#3c3836,hl+:#8ec07c --color=info:#fe8019,prompt:#8ec07c,pointer:#fb4934 --color=marker:#fb4934,spinner:#fb4934,header:#b8bb26"
+        set -f h_pwd 83a598
+        set -f h_git b8bb26
+        set -f h_error fb4934
         set -f h_prompt d3869b
-        set -f h_duration d8a657
+        set -f h_duration fabd2f
         set -f bat_theme gruvbox-dark
         set -f delta_feature gruvbox-material-dark
         set -f lazydocker_theme "$_themes/lazydocker/theme-dark.yml"
@@ -58,35 +58,35 @@ function switch_theme --description "Switch system themes between dark and light
         set -f glamour_style "$HOME/.config/glamour/gruvbox-material-dark.json"
     else
         set -f p_normal 3c3836
-        set -f p_command 4c7a5d
-        set -f p_keyword 945e80
-        set -f p_quote b47109
+        set -f p_command 427b58
+        set -f p_keyword 8f3f71
+        set -f p_quote b57614
         set -f p_redirect 3c3836
-        set -f p_end c35e0a
-        set -f p_error c14a4a
-        set -f p_param 45707a
+        set -f p_end af3a03
+        set -f p_error 9d0006
+        set -f p_param 076678
         set -f p_comment 7c6f64
         set -f p_match_bg f2e5bc
         set -f p_sel_bg ebdbb2
         set -f p_search_fg 3c3836
-        set -f p_operator c35e0a
-        set -f p_escape 945e80
-        set -f p_cwd 45707a
-        set -f p_cwd_root c14a4a
+        set -f p_operator af3a03
+        set -f p_escape 8f3f71
+        set -f p_cwd 076678
+        set -f p_cwd_root 9d0006
         set -f p_autosugg 7c6f64
-        set -f p_user 6c782e
+        set -f p_user 79740e
         set -f p_host 3c3836
         set -f p_pager_desc 7c6f64
         set -f p_pager_prog_fg 3c3836
         set -f p_pager_prog_bg f2e5bc
         set -f p_pager_compl 3c3836
         set -f p_pager_sel_bg ebdbb2
-        set -f fzf_opts "--color=fg:#3c3836,bg:#f9f5d7,hl:#45707a --color=fg+:#3c3836,bg+:#ebdbb2,hl+:#45707a --color=info:#c35e0a,prompt:#4c7a5d,pointer:#c14a4a --color=marker:#c14a4a,spinner:#c14a4a,header:#6c782e"
-        set -f h_pwd 45707a
-        set -f h_git 6c782e
-        set -f h_error c14a4a
-        set -f h_prompt 945e80
-        set -f h_duration b47109
+        set -f fzf_opts "--color=fg:#3c3836,bg:#f9f5d7,hl:#076678 --color=fg+:#3c3836,bg+:#ebdbb2,hl+:#076678 --color=info:#af3a03,prompt:#427b58,pointer:#9d0006 --color=marker:#9d0006,spinner:#9d0006,header:#79740e"
+        set -f h_pwd 076678
+        set -f h_git 79740e
+        set -f h_error 9d0006
+        set -f h_prompt 8f3f71
+        set -f h_duration b57614
         set -f bat_theme gruvbox-light
         set -f delta_feature gruvbox-material-light
         set -f lazydocker_theme "$_themes/lazydocker/theme-light.yml"

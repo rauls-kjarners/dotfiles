@@ -6,6 +6,6 @@ gui:
     inactiveBorderColor:
       - "#ebdbb2"
     optionsTextColor:
-      - "#89b482"
+      - "#8ec07c"
     selectedLineBgColor:
       - "#504945"

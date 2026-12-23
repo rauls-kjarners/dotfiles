@@ -2,11 +2,11 @@ k9s:
   body:
     fgColor: "#ebdbb2"
     bgColor: "#1d2021"
-    logoColor: "#7daea3"
+    logoColor: "#83a598"
   prompt:
     fgColor: "#ebdbb2"
     bgColor: "#1d2021"
-    suggestColor: "#7daea3"
+    suggestColor: "#83a598"
   info:
     fgColor: "#d3869b"
     sectionColor: "#ebdbb2"
@@ -14,15 +14,15 @@ k9s:
     fgColor: "#ebdbb2"
     bgColor: "#1d2021"
     buttonFgColor: "#ebdbb2"
-    buttonBgColor: "#7daea3"
+    buttonBgColor: "#83a598"
     buttonFocusFgColor: "#ebdbb2"
     buttonFocusBgColor: "#d3869b"
-    labelFgColor: "#e78a4e"
+    labelFgColor: "#fe8019"
     fieldFgColor: "#ebdbb2"
   frame:
     border:
       fgColor: "#928374"
-      focusColor: "#7daea3"
+      focusColor: "#83a598"
     menu:
       fgColor: "#ebdbb2"
       keyColor: "#d3869b"
@@ -30,55 +30,55 @@ k9s:
     crumbs:
       fgColor: "#ebdbb2"
       bgColor: "#504945"
-      activeColor: "#7daea3"
+      activeColor: "#83a598"
     status:
-      newColor: "#89b482"
-      modifyColor: "#7daea3"
-      addColor: "#a9b665"
-      errorColor: "#ea6962"
-      highlightColor: "#e78a4e"
+      newColor: "#8ec07c"
+      modifyColor: "#83a598"
+      addColor: "#b8bb26"
+      errorColor: "#fb4934"
+      highlightColor: "#fe8019"
       killColor: "#928374"
       completedColor: "#928374"
     title:
       fgColor: "#ebdbb2"
       bgColor: "#504945"
-      highlightColor: "#e78a4e"
-      counterColor: "#7daea3"
+      highlightColor: "#fe8019"
+      counterColor: "#83a598"
       filterColor: "#d3869b"
   views:
     charts:
       bgColor: default
       defaultDialColors:
-        - "#7daea3"
-        - "#ea6962"
+        - "#83a598"
+        - "#fb4934"
       defaultChartColors:
-        - "#7daea3"
-        - "#ea6962"
+        - "#83a598"
+        - "#fb4934"
     table:
       fgColor: "#ebdbb2"
       bgColor: "#1d2021"
       cursorFgColor: "#1d2021"
-      cursorBgColor: "#7daea3"
-      markColor: "#e78a4e"
+      cursorBgColor: "#83a598"
+      markColor: "#fe8019"
       header:
         fgColor: "#ebdbb2"
         bgColor: "#1d2021"
-        sorterColor: "#89b482"
+        sorterColor: "#8ec07c"
     xray:
       fgColor: "#ebdbb2"
       bgColor: "#1d2021"
-      cursorColor: "#7daea3"
-      graphicColor: "#7daea3"
+      cursorColor: "#83a598"
+      graphicColor: "#83a598"
       showIcons: false
     yaml:
       keyColor: "#d3869b"
-      colonColor: "#7daea3"
+      colonColor: "#83a598"
       valueColor: "#ebdbb2"
     logs:
       fgColor: "#ebdbb2"
       bgColor: "#1d2021"
       indicator:
         fgColor: "#ebdbb2"
-        bgColor: "#7daea3"
-        toggleOnColor: "#a9b665"
-        toggleOffColor: "#89b482"
+        bgColor: "#83a598"
+        toggleOnColor: "#b8bb26"
+        toggleOffColor: "#8ec07c"
