@@ -32,6 +32,7 @@ Check each finding against the code, the docs or a reproduction. Give it the fir
    - The evidence does not hold.
    - It is outside the scope, or conflicts with the intent or a user decision.
    - An earlier round rejected it, and there is no new evidence.
+   - It is a corner case that the project does not hit in practice.
    - It is a nit from round 2 or later that no fix caused.
 2. **User decision**: the fix is a tradeoff. Ask the user, then accept or reject it.
 3. **Accepted**: every other finding.
