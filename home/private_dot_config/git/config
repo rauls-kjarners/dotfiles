@@ -8,50 +8,51 @@
 [delta]
     navigate = true
     hyperlinks = true
-    hyperlinks-file-link-format = "file://{path}:{line}"
     line-numbers = true
 
 [delta "gruvbox-material-dark"]
     syntax-theme = gruvbox-dark
-    commit-style = "#d8a657 bold"
+    commit-style = "#fabd2f bold"
     commit-decoration-style = "#504945 box"
     file-style = "#ebdbb2 bold"
-    file-decoration-style = "#d8a657 ul"
-    hunk-header-file-style = "#7daea3"
-    hunk-header-line-number-style = "#d8a657"
+    file-decoration-style = "#fabd2f ul"
+    hunk-header-file-style = "#83a598"
+    hunk-header-line-number-style = "#fabd2f"
     hunk-header-decoration-style = "#504945 box"
     minus-style = "syntax #3c1f1e"
     minus-non-emph-style = "syntax #3c1f1e"
-    minus-emph-style = "syntax #4c2f2e"
+    minus-emph-style = "syntax #442e2d"
     minus-empty-line-marker-style = "syntax #3c1f1e"
-    line-numbers-minus-style = "#ea6962"
-    plus-style = "syntax #283b31"
-    plus-non-emph-style = "syntax #283b31"
-    plus-emph-style = "syntax #384b41"
-    plus-empty-line-marker-style = "syntax #283b31"
-    line-numbers-plus-style = "#a9b665"
+    line-numbers-minus-style = "#fb4934"
+    plus-style = "syntax #32361a"
+    plus-non-emph-style = "syntax #32361a"
+    plus-emph-style = "syntax #333e34"
+    plus-empty-line-marker-style = "syntax #32361a"
+    line-numbers-plus-style = "#b8bb26"
     line-numbers-zero-style = "#504945"
+    map-styles = bold purple => syntax "#473c29", bold cyan => syntax "#0d3138"
 
 [delta "gruvbox-material-light"]
     syntax-theme = gruvbox-light
-    commit-style = "#b47109 bold"
+    commit-style = "#b57614 bold"
     commit-decoration-style = "#ebdbb2 box"
     file-style = "#3c3836 bold"
-    file-decoration-style = "#b47109 ul"
+    file-decoration-style = "#b57614 ul"
     hunk-header-decoration-style = "#ebdbb2 box"
-    hunk-header-file-style = "#45707a"
-    hunk-header-line-number-style = "#b47109"
-    minus-style = "syntax #f0c6c6"
-    minus-non-emph-style = "syntax #f0c6c6"
-    minus-emph-style = "syntax #eeb6b6"
-    minus-empty-line-marker-style = "syntax #f0c6c6"
-    line-numbers-minus-style = "#c14a4a"
-    plus-style = "syntax #d8e5cd"
-    plus-non-emph-style = "syntax #d8e5cd"
+    hunk-header-file-style = "#076678"
+    hunk-header-line-number-style = "#b57614"
+    minus-style = "syntax #f8e4c9"
+    minus-non-emph-style = "syntax #f8e4c9"
+    minus-emph-style = "syntax #f0c6c6"
+    minus-empty-line-marker-style = "syntax #f8e4c9"
+    line-numbers-minus-style = "#9d0006"
+    plus-style = "syntax #e4edc8"
+    plus-non-emph-style = "syntax #e4edc8"
     plus-emph-style = "syntax #c8d5bd"
-    plus-empty-line-marker-style = "syntax #d8e5cd"
-    line-numbers-plus-style = "#6c782e"
+    plus-empty-line-marker-style = "syntax #e4edc8"
+    line-numbers-plus-style = "#79740e"
     line-numbers-zero-style = "#ebdbb2"
+    map-styles = bold purple => syntax "#f9eabf", bold cyan => syntax "#d3e5ee"
 
 [user]
     name = Rauls Kjarners
@@ -77,6 +78,22 @@
 
 [pull]
     rebase = true
+
+[fetch]
+    prune = true
+
+[push]
+    autoSetupRemote = true
+
+[branch]
+    sort = -committerdate
+
+[rerere]
+    enabled = true
+
+[diff]
+    algorithm = histogram
+    colorMoved = blocks
 
 [merge]
     conflictStyle = zdiff3

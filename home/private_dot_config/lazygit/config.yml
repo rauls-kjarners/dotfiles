@@ -14,19 +14,21 @@ os:
 git:
   diffRenderers:
     - colorArg: always
-      command: 'delta --{{colorScheme}} --paging=never --features=gruvbox-material-{{colorScheme}}'
+      command: >-
+        delta --{{colorScheme}} --paging=never --features=gruvbox-material-{{colorScheme}}
+        --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
 
 gui:
   showCommandLog: false
   colorScheme: auto
   darkTheme:
     activeBorderColor:
-      - "#a9b665"
+      - "#b8bb26"
       - bold
     inactiveBorderColor:
       - "#ebdbb2"
     searchingActiveBorderColor:
-      - "#e78a4e"
+      - "#fe8019"
       - bold
     optionsTextColor:
       - "#928374"
@@ -37,23 +39,23 @@ gui:
     cherryPickedCommitFgColor:
       - "#928374"
     cherryPickedCommitBgColor:
-      - "#7daea3"
+      - "#83a598"
     markedBaseCommitFgColor:
-      - "#7daea3"
+      - "#83a598"
     markedBaseCommitBgColor:
-      - "#d8a657"
+      - "#fabd2f"
     unstagedChangesColor:
-      - "#ea6962"
+      - "#fb4934"
     defaultFgColor:
       - "#ebdbb2"
   lightTheme:
     activeBorderColor:
-      - "#6c782e"
+      - "#79740e"
       - bold
     inactiveBorderColor:
       - "#3c3836"
     searchingActiveBorderColor:
-      - "#c35e0a"
+      - "#af3a03"
       - bold
     optionsTextColor:
       - "#7c6f64"
@@ -64,12 +66,12 @@ gui:
     cherryPickedCommitFgColor:
       - "#7c6f64"
     cherryPickedCommitBgColor:
-      - "#45707a"
+      - "#076678"
     markedBaseCommitFgColor:
-      - "#45707a"
+      - "#076678"
     markedBaseCommitBgColor:
-      - "#b47109"
+      - "#b57614"
     unstagedChangesColor:
-      - "#c14a4a"
+      - "#9d0006"
     defaultFgColor:
       - "#3c3836"
