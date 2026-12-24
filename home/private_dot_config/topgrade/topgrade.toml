@@ -38,11 +38,8 @@ disable = [
 ]
 
 [commands]
-"Brew casks"        = "brew outdated --cask --greedy-latest --quiet | grep -vx visual-studio-code | xargs -r brew upgrade --cask --greedy-latest"
+"Brew casks"        = "brew outdated --cask --quiet | grep -vx visual-studio-code | xargs -r brew upgrade --cask"
 "nvim-config tools" = "mise -C ~/Projects/nvim-config install"
-
-[brew]
-greedy_latest = true # wezterm@nightly is version :latest; skipped otherwise
 
 [linux]
 rpm_ostree = true

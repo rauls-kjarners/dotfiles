@@ -30,10 +30,6 @@ repos:
     hooks:
       - id: editorconfig-checker
         alias: ec
-  - repo: https://github.com/JohnnyMorganz/StyLua
-    rev: v2.7.0
-    hooks:
-      - id: stylua-github
   - repo: https://github.com/ComPWA/taplo-pre-commit
     rev: v0.9.3
     hooks:

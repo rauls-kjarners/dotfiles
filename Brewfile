@@ -106,5 +106,4 @@ if OS.mac?
   cask "session-manager-plugin"
   cask "suspicious-package"
   cask "visual-studio-code"
-  cask "wezterm@nightly"
 end

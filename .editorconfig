@@ -11,9 +11,6 @@ indent_size = 2
 [{*.fish,*.sh,*.tmpl,*.toml,*.kdl,justfile,home/private_dot_config/git/config,home/private_dot_local/bin/*}]
 indent_size = 4
 
-[*.lua]
-indent_style = tab
-
 # List continuations follow the marker width, which markdownlint checks.
 [*.md]
 indent_size = unset
