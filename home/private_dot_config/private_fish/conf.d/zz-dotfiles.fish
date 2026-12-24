@@ -13,6 +13,7 @@ else if test -d /home/linuxbrew/.linuxbrew/opt/libpq/bin
 end
 
 set -gx HOMEBREW_NO_AUTO_UPDATE 1
+set -gx HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS 1
 # Not in ~/.npmrc: chezmoi symlinks it into the repo, and npm login writes tokens there.
 set -gx npm_config_min_release_age 3
 

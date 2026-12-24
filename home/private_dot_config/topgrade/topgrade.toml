@@ -33,12 +33,9 @@ disable = [
     # auto-update natively; CLI steps redundant/noisy
     "vscode",
     "microsoft_office",
-    # replaced by custom command below (skips VS Code sudo prompt)
-    "brew_cask",
 ]
 
 [commands]
-"Brew casks"        = "brew outdated --cask --quiet | grep -vx visual-studio-code | xargs -r brew upgrade --cask"
 "nvim-config tools" = "mise -C ~/Projects/nvim-config install"
 
 [linux]
