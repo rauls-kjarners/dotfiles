@@ -30,18 +30,12 @@ jobs:
       - run: brew bundle list --all --file=Brewfile
 
   chezmoi:
-    strategy:
-      matrix:
-        os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - if: runner.os == 'Linux'
-        run: sudo snap install chezmoi --classic
-      - if: runner.os == 'macOS'
-        run: brew install chezmoi
+      - run: brew install chezmoi shellcheck
       # chezmoi's glob changes into the destination, which must exist.
       - run: mkdir -p "$RUNNER_TEMP/home"
       - name: Render every target and script into an empty home
@@ -51,15 +45,12 @@ jobs:
           --destination "$RUNNER_TEMP/home"
           --config "$RUNNER_TEMP/chezmoi.toml"
       - name: Shellcheck rendered script templates
-        if: runner.os == 'Linux'
         shell: bash
         run: |
-          for os in darwin linux; do
-            for f in home/.chezmoiscripts/*.sh.tmpl; do
-              echo "$os: $f"
-              chezmoi execute-template --no-tty \
-                --source "$GITHUB_WORKSPACE" --config "$RUNNER_TEMP/chezmoi.toml" \
-                --override-data "{\"chezmoi\":{\"os\":\"$os\"}}" --file "$f" |
-                shellcheck --shell=bash -
-            done
+          for f in home/.chezmoiscripts/*.sh.tmpl; do
+            echo "$f"
+            chezmoi execute-template --no-tty \
+              --source "$GITHUB_WORKSPACE" --config "$RUNNER_TEMP/chezmoi.toml" \
+              --file "$f" |
+              shellcheck --shell=bash -
           done

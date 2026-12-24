@@ -37,7 +37,6 @@ blacklistadd vim-hero.com
 set hintchars sadfqewcxz
 
 " Tridactyl reads the file back when the command exits, so Ghostty must block until nvim quits.
-" macOS: open -nW brings the new Ghostty window to the front and waits for it; quit-after-last-window-closed lets that instance exit.
-" macOS: window-save-state=never stops a restored frame from overriding window-width/height.
-" Linux: gtk-single-instance=false stops ghostty from handing the window to a running instance and returning at once.
-set editorcmd if [ "$(uname)" = "Darwin" ]; then open -nWa /Applications/Ghostty.app --args --quit-after-last-window-closed=true --window-save-state=never --window-width=100 --window-height=30 -e /opt/homebrew/bin/fish -lc 'nvim "%f"; open -a Zen'; else ghostty --gtk-single-instance=false --window-width=100 --window-height=30 -e fish -lc 'nvim "%f"'; fi
+" open -nW brings the new Ghostty window to the front and waits for it; quit-after-last-window-closed lets that instance exit.
+" window-save-state=never stops a restored frame from overriding window-width/height.
+set editorcmd open -nWa /Applications/Ghostty.app --args --quit-after-last-window-closed=true --window-save-state=never --window-width=100 --window-height=30 -e /opt/homebrew/bin/fish -lc 'nvim "%f"; open -a Zen'

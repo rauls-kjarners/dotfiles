@@ -72,36 +72,33 @@ brew "sops"
 brew "docker-credential-helper"
 brew "docker-credential-helper-ecr"
 
-# macOS Specific (Brews, App Store, Casks)
-if OS.mac?
-  # Brews
-  brew "pngpaste"
-  tap "cormacrelf/tap"
-  brew "cormacrelf/tap/dark-notify"
-  brew "mas"
+# macOS Utilities
+brew "pngpaste"
+tap "cormacrelf/tap"
+brew "cormacrelf/tap/dark-notify"
+brew "mas"
 
-  # App Store
-  mas "Dimify", id: 6758863439
-  mas "Keynote", id: 409183694
-  mas "Numbers", id: 409203825
-  mas "Pages", id: 409201541
-  mas "The Unarchiver", id: 425424353
+# App Store
+mas "Dimify", id: 6758863439
+mas "Keynote", id: 409183694
+mas "Numbers", id: 409203825
+mas "Pages", id: 409201541
+mas "The Unarchiver", id: 425424353
 
-  # Casks
-  cask "appcleaner"
-  cask "betterdisplay"
-  cask "cyberduck"
-  cask "copilot-cli"
-  cask "font-jetbrains-mono-nerd-font"
-  cask "ghostty"
-  cask "github"
-  cask "google-chrome"
-  cask "homerow"
-  cask "ngrok"
-  cask "obsidian"
-  cask "orbstack"
-  cask "sentry-cli"
-  cask "session-manager-plugin"
-  cask "suspicious-package"
-  cask "visual-studio-code"
-end
+# Casks
+cask "appcleaner"
+cask "betterdisplay"
+cask "cyberduck"
+cask "copilot-cli"
+cask "font-jetbrains-mono-nerd-font"
+cask "ghostty"
+cask "github"
+cask "google-chrome"
+cask "homerow"
+cask "ngrok"
+cask "obsidian"
+cask "orbstack"
+cask "sentry-cli"
+cask "session-manager-plugin"
+cask "suspicious-package"
+cask "visual-studio-code"

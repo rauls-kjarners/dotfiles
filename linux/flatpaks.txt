@@ -1,2 +1,0 @@
-# Add Flathub app IDs here (one per line)
-com.mattjakeman.ExtensionManager

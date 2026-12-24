@@ -20,6 +20,3 @@ macos-icon-screen-color = "#1d2021"
 right-click-action = paste
 copy-on-select = clipboard
 mouse-scroll-multiplier = precision:0.5,discrete:0.8
-
-# "?" makes the include optional; linux-local is not deployed on macOS.
-config-file = ?linux-local

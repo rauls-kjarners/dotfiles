@@ -1,6 +1,6 @@
 # Dotfiles 🚀
 
-Cross-platform dotfiles for Linux and macOS. Features a unified Gruvbox Dark / Light theme that auto-switches with the OS, and ergonomic keyboard mappings (`j k l ;` instead of `h j k l`).
+Dotfiles for macOS. [nix-config](https://github.com/rauls-kjarners/nix-config) (NixOS-WSL) also uses many of these configs. Features a unified Gruvbox Dark / Light theme that auto-switches with the OS, and ergonomic keyboard mappings (`j k l ;` instead of `h j k l`).
 
 Uses **Homebrew** and **Mise** for native OS package management, ensuring perfect compatibility with enterprise EDR/security policies. mise, npm, bun, uv and cargo skip releases younger than 3 days, so a hijacked release is usually pulled before it reaches this machine.
 
@@ -28,7 +28,7 @@ just setup
 | `home/`                                              | Files under their chezmoi target names (`private_dot_config/…`)  |
 | `home/.chezmoiscripts/`                              | Setup scripts; each reruns when its input changes                |
 | `home/private_dot_local/private_share/switch_theme/` | Base configs and dark/light fragments that `switch_theme` merges |
-| `Brewfile`, `linux/`                                 | Packages, Flatpaks and Distrobox containers                      |
+| `Brewfile`                                           | Homebrew packages, casks and App Store apps                      |
 
 [nix-config](https://github.com/rauls-kjarners/nix-config) (NixOS-WSL) links its app configs straight to files in `home/`. Renaming or moving a shared file there breaks that link until nix-config follows.
 
@@ -69,7 +69,6 @@ Brings Neovim-like keyboard navigation to web browsers.
 - `lzd`: Launches `lazydocker`
 - `lzs`: Launches `lazysql`
 - `y`: Launches `yazi` and automatically `cd`s to the last directory on exit.
-- `box`: Alias for `distrobox`.
 - `dark` / `light`: Manually force a theme switch (`switch_theme dark|light`).
 - `update`: Calls `topgrade` directly to update all system packages and dotfile-managed tools.
 
@@ -89,6 +88,4 @@ Uses a unified `justfile` to provide a seamless setup and update experience:
 Dynamic theme switching architecture:
 
 1. **Terminal GUI**: Ghostty and Herdr query the OS for Dark/Light mode and switch automatically using built-in original Gruvbox themes.
-2. **CLI Tools (Zellij, Bat, Btop, delta, fzf, yazi, lazydocker, pgcli, tealdeer, glamour…)**: The `switch_theme dark|light` fish function rewrites their configs. Tools with a built-in Gruvbox theme use it; the rest use Gruvbox Material hard backgrounds with original Gruvbox foregrounds. lazygit follows the terminal appearance itself; K9s stays dark.
-   - **macOS**: `dark-notify` runs as a `launchd` user agent; it calls `switch_theme <mode>` on startup and on every Appearance change.
-   - **Linux**: A `systemd` user service watches for theme changes and calls `switch_theme`.
+2. **CLI Tools (Zellij, Bat, Btop, delta, fzf, yazi, lazydocker, pgcli, tealdeer, glamour…)**: The `switch_theme dark|light` fish function rewrites their configs. Tools with a built-in Gruvbox theme use it; the rest use Gruvbox Material hard backgrounds with original Gruvbox foregrounds. lazygit follows the terminal appearance itself; K9s stays dark. `dark-notify` runs as a `launchd` user agent; it calls `switch_theme <mode>` on startup and on every Appearance change.

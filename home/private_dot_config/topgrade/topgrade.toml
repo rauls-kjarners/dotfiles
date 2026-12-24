@@ -1,10 +1,8 @@
 [misc]
 assume_yes = true
 disable = [
-    # blind image updates / distro conflicts
+    # blind image updates
     "containers",
-    "waydroid",
-    "toolbx",
     # requires sudo; macOS software update
     "mas",
     "system",
@@ -27,6 +25,3 @@ disable = [
 
 [commands]
 "nvim-config tools" = "mise -C ~/Projects/nvim-config install"
-
-[linux]
-rpm_ostree = true

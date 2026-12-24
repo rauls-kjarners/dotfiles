@@ -1,16 +1,8 @@
-if test -d /home/linuxbrew/.linuxbrew
-    eval (/home/linuxbrew/.linuxbrew/bin/brew shellenv)
-end
-
 fish_add_path -gP ~/.local/bin
 fish_add_path -gP ~/.local/share/nvim/mason/bin
 
 # Add Homebrew's keg-only libpq to PATH (for psql / vim-dadbod)
-if test -d /opt/homebrew/opt/libpq/bin
-    fish_add_path -gP -a /opt/homebrew/opt/libpq/bin
-else if test -d /home/linuxbrew/.linuxbrew/opt/libpq/bin
-    fish_add_path -gP -a /home/linuxbrew/.linuxbrew/opt/libpq/bin
-end
+fish_add_path -gP -a /opt/homebrew/opt/libpq/bin
 
 set -gx HOMEBREW_NO_AUTO_UPDATE 1
 set -gx HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS 1
@@ -24,36 +16,23 @@ end
 # Force truecolor support inside Zellij for lipgloss apps
 set -gx COLORTERM truecolor
 
-if test (uname) = Linux; and type -q podman
-    set -gx DOCKER_HOST "unix://$XDG_RUNTIME_DIR/podman/podman.sock"
-end
-
 if status is-interactive
     set -gx EDITOR nvim
     set -gx VISUAL nvim
     # Inherited copies of switch_theme's universal variables become globals and would shadow later switches.
     set -e -g BAT_THEME DELTA_FEATURES FZF_DEFAULT_OPTS GLAMOUR_STYLE
 
-    # New shells match the OS appearance; already open shells switch through the launchd/systemd watcher.
+    # New shells match the OS appearance; already open shells switch through the launchd watcher.
     set -l _desired_theme light
 
-    if test (uname) = Darwin
-        if defaults read -g AppleInterfaceStyle >/dev/null 2>&1
-            set _desired_theme dark
-        end
-    else if test (uname) = Linux
-        # Query Freedesktop portal for color-scheme (1=Dark, 2=Light, 0=Default)
-        set -l _os_theme (gdbus call --session --dest=org.freedesktop.portal.Desktop --object-path=/org/freedesktop/portal/desktop --method=org.freedesktop.portal.Settings.Read org.freedesktop.appearance color-scheme 2>/dev/null | awk -F'uint32 ' '{print $2}' | tr -d '>,)')
-        if test "$_os_theme" = 1
-            set _desired_theme dark
-        end
+    if defaults read -g AppleInterfaceStyle >/dev/null 2>&1
+        set _desired_theme dark
     end
 
     switch_theme "$_desired_theme"
 
     alias cat="bat"
 
-    alias box="distrobox"
     alias update="topgrade"
 
     alias ls="eza --color=always --icons=always"
