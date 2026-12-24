@@ -5,30 +5,20 @@ disable = [
     "containers",
     "waydroid",
     "toolbx",
-    # hangs / installed by a chezmoi run_once script
-    "antigravity",
     # requires sudo; macOS software update
     "mas",
     "system",
-    # not in use
-    "pnpm",
-    "helm",
-    "julia",
-    "helix",
     # nvim-config is an external repo; plugins managed there
     "vim",
     # per-project, not global
     "pip3",
     "composer",
-    # not used (chezmoi-based dotfiles)
-    "rcm",
-    # not used
-    "aqua",
+    # no skills installed through gh
+    "github_cli_skills",
+    # updated by mise; self-update fails
     "uv",
-    "skills",
     # node/bun via mise; global package updates unexpected
     "node",
-    "yarn",
     "bun_packages",
     # auto-update natively; CLI steps redundant/noisy
     "vscode",
