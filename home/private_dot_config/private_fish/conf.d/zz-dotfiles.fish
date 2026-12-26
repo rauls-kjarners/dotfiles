@@ -64,8 +64,6 @@ if status is-interactive
         end
     end
 
-    alias agya="agy --dangerously-skip-permissions"
-
     if type -q zoxide
         zoxide init fish --cmd cd | source
     end
