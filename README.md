@@ -67,7 +67,6 @@ Brings Neovim-like keyboard navigation to web browsers.
 
 - `lzg`: Launches `lazygit`
 - `lzd`: Launches `lazydocker`
-- `lzs`: Launches `lazysql`
 - `y`: Launches `yazi` and automatically `cd`s to the last directory on exit.
 - `dark` / `light`: Manually force a theme switch (`switch_theme dark|light`).
 - `update`: Calls `topgrade` directly to update all system packages and dotfile-managed tools.

@@ -41,7 +41,6 @@ if status is-interactive
 
     alias lzg="lazygit"
     alias lzd="lazydocker"
-    alias lzs="lazysql"
     alias dark="switch_theme --force dark"
     alias light="switch_theme --force light"
 

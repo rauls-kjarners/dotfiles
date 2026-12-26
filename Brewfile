@@ -59,7 +59,6 @@ brew "tectonic"
 # Containers, Kubernetes & Cloud
 brew "lazydocker"
 brew "k9s"
-brew "lazysql"
 brew "pgcli"
 brew "postgresql"
 brew "sqlite"
